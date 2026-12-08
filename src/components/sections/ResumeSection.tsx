@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolioContent } from "@/data/content";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import {
   PaperclipDoodle,
   SquiggleDoodle,
@@ -40,7 +41,7 @@ export function ResumeSection() {
   const downloadHref = getResumeDownloadUrl(resumePath);
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Header */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -59,7 +60,7 @@ export function ResumeSection() {
       </header>
 
       {/* Interactive Envelope & Pull-Out Resume Sheet */}
-      <div className="mx-auto flex max-w-2xl flex-col items-center pt-2">
+      <div className="mx-auto flex max-w-2xl flex-col items-center pt-1">
         {/* Sliding Resume Sheet (emerges above/out of the envelope) */}
         <AnimatePresence initial={false}>
           {isOpen && (
@@ -202,7 +203,7 @@ export function ResumeSection() {
           </div>
         </Float>
       </div>
-    </div>
+    </SectionWrapper>
   );
 }
 

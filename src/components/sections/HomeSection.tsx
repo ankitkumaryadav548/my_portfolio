@@ -12,6 +12,7 @@ import {
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { ProfilePolaroid } from "@/components/sketchbook/ProfilePolaroid";
 import { StickyNote } from "@/components/sketchbook/StickyNote";
 
@@ -37,10 +38,10 @@ export function HomeSection({
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
   return (
-    <div className="flex flex-col justify-between gap-8 py-2 sm:py-6">
-      <div className="grid gap-8 lg:grid-cols-[1.25fr_0.95fr] lg:items-center">
+    <SectionWrapper className="justify-between">
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr] lg:items-center">
         {/* Left column: Greeting, tagline, and navigation prompt */}
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div className="inline-flex items-center gap-2">
             <span className="marker-highlight font-[family-name:var(--font-heading)] text-2xl font-bold text-[#c84b31]">
               page 01 · cover sketch
@@ -164,7 +165,7 @@ export function HomeSection({
           </div>
         </div>
       </div>
-    </div>
+    </SectionWrapper>
   );
 }
 

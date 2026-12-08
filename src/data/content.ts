@@ -83,7 +83,7 @@ export const portfolioContent: PortfolioContent = {
   about: {
     heading: "a brain dump",
     story:
-      "I'm Ankit, a Computer Science & Engineering student at Lovely Professional University (2024–2028) who loves turning rough notebook sketches into real, snappy web apps. I enjoy experimenting with interactive UIs, TypeScript, and full-stack tools that feel thoughtful and fun to use.",
+      "Hi, I'm Ankit, a CSE student at Lovely Professional University (2024–2028). I like turning real problems into working products. So far I've built a smart city platform, a campus support app for international students, a hostel roommate matcher, and a community issue tracker. I learn best by building, breaking things, and fixing them at 2 a.m. with a cup of chai. I'm looking for internship and placement opportunities where I can keep building and learning from a real team.",
     likesTitle: "things I like",
     likes: [
       "late-night chai & lo-fi study playlists",
@@ -95,7 +95,7 @@ export const portfolioContent: PortfolioContent = {
       "TypeScript · React · Next.js · Tailwind CSS · Node.js · PostgreSQL · Framer Motion",
     nowTitle: "what I'm doing now",
     nowNote:
-      "Deepening my DSA & full-stack skills at LPU, building original portfolio projects, and exploring internships where I can ship real products!",
+      "Preparing for placements, solving DSA problems, polishing my projects, and looking for a full-stack developer internship where I can build real products.",
   },
 
   projects: {

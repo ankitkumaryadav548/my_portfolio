@@ -14,6 +14,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolioContent } from "@/data/content";
 import type { AchievementItem, AchievementType } from "@/types/portfolio";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import {
   MedalDoodle,
   SquiggleDoodle,
@@ -101,7 +102,7 @@ export function CertificationsSection({
   const isFewCerts = sortedCerts.length <= 2;
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Header */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -380,7 +381,7 @@ export function CertificationsSection({
 
       {/* Modal for enlarging optional local certificate / proof images */}
       <ShelfImageModal item={previewItem} onClose={handleCloseModal} />
-    </div>
+    </SectionWrapper>
   );
 }
 

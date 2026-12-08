@@ -64,6 +64,11 @@ const RobotMascot = dynamic(
 
 const SPIRAL_RINGS = Array.from({ length: 10 }, (_, i) => i);
 
+const PAGE_FACE_TURNING_CLASS =
+  "relative h-full w-full overflow-hidden rounded-b-2xl rounded-tr-2xl notebook-paper px-6 pb-6 pt-[var(--page-top-space)] sm:px-10 sm:pb-10 md:rounded-2xl md:pl-20 md:pr-12";
+const PAGE_FACE_RESTING_CLASS =
+  "relative min-h-[460px] px-6 pb-6 pt-[var(--page-top-space)] sm:px-10 sm:pb-10 md:pl-20 md:pr-12";
+
 interface NotebookShellProps {
   hasProfileImage?: boolean;
   profileImageSrc?: string;
@@ -497,8 +502,8 @@ function NotebookShellInner({
                     }
                     className={
                       isPrimary3DTurning
-                        ? "relative h-full w-full overflow-hidden rounded-b-2xl rounded-tr-2xl notebook-paper p-6 sm:p-10 md:rounded-2xl md:pl-20 md:pr-12"
-                        : "relative min-h-[460px] p-6 sm:p-10 md:pl-20 md:pr-12"
+                        ? PAGE_FACE_TURNING_CLASS
+                        : PAGE_FACE_RESTING_CLASS
                     }
                   >
                     {renderSection(activeSection)}
@@ -594,8 +599,8 @@ function NotebookShellInner({
                       }
                       className={
                         isSecondary3DTurning || isSecondaryFading
-                          ? "relative h-full w-full overflow-hidden rounded-b-2xl rounded-tr-2xl notebook-paper p-6 sm:p-10 md:rounded-2xl md:pl-20 md:pr-12"
-                          : "relative min-h-[460px] p-6 sm:p-10 md:pl-20 md:pr-12"
+                          ? PAGE_FACE_TURNING_CLASS
+                          : PAGE_FACE_RESTING_CLASS
                       }
                     >
                       {renderSection(prevSection)}

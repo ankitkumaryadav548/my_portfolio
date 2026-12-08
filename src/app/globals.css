@@ -22,6 +22,16 @@
   --accent-peach: #f5b995;
   --accent-mint: #b8e0d2;
   --accent-lavender: #d6cdea;
+
+  /* Shared notebook page spacing: adjust here to fine-tune top space & heading gap across all 8 tabs */
+  --page-top-space: 16px;
+  --section-gap: 24px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-top-space: 28px;
+  }
 }
 
 @theme inline {

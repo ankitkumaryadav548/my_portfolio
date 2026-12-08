@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolioContent } from "@/data/content";
 import type { SkillCategory, SkillItem } from "@/types/portfolio";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { useSketchMotion } from "@/components/motion/MotionContext";
 import {
   BubbleDoodle,
@@ -153,7 +154,7 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
   }, [items]);
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Header */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -477,7 +478,7 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
           )}
         </div>
       </section>
-    </div>
+    </SectionWrapper>
   );
 }
 

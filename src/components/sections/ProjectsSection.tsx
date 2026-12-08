@@ -11,6 +11,7 @@ import {
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { WashiTape } from "@/components/sketchbook/WashiTape";
 import { ProjectModal } from "./ProjectModal";
 
@@ -45,7 +46,7 @@ export function ProjectsSection({
   }, [onClearInitialProject]);
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Header */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -185,6 +186,6 @@ export function ProjectsSection({
         project={selectedProject}
         onClose={handleCloseModal}
       />
-    </div>
+    </SectionWrapper>
   );
 }

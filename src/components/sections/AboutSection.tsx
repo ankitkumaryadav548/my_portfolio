@@ -9,6 +9,7 @@ import {
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { PaperCard } from "@/components/sketchbook/PaperCard";
 import { StickyNote } from "@/components/sketchbook/StickyNote";
 
@@ -24,7 +25,7 @@ export function AboutSection() {
   const { college } = portfolioContent.profile;
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Title */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -46,19 +47,21 @@ export function AboutSection() {
         {/* Left column: Story + Things I like + Stack roughly */}
         <div className="space-y-6">
           {/* Handwritten story card */}
-          <PaperCard showTapeCorners floatTape tapeColor="peach" className="bg-[#fdf8ee]">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#7b7267]/40 pb-2">
-              <span className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2d5a88]">
-                short story
-              </span>
-              <span className="rounded-full border border-[#24211d] bg-[#f6ecd7] px-2.5 py-0.5 text-xs text-[#564f46]">
-                {college}
-              </span>
-            </div>
-            <p className="text-lg leading-relaxed text-[#24211d] sm:text-xl">
-              {story}
-            </p>
-          </PaperCard>
+          <Float amplitude={4} duration={5.2} rotate={0.7}>
+            <PaperCard showTapeCorners tapeColor="peach" className="bg-[#fdf8ee]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#7b7267]/40 pb-2">
+                <span className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2d5a88]">
+                  short story
+                </span>
+                <span className="rounded-full border border-[#24211d] bg-[#f6ecd7] px-2.5 py-0.5 text-xs text-[#564f46]">
+                  {college}
+                </span>
+              </div>
+              <p className="text-lg leading-relaxed text-[#24211d] sm:text-xl">
+                {story}
+              </p>
+            </PaperCard>
+          </Float>
 
           {/* 4-item "things I like" list */}
           <div className="space-y-3 px-1">
@@ -110,7 +113,7 @@ export function AboutSection() {
             rotate={1.8}
             className="w-full max-w-sm"
           >
-            <p className="text-lg leading-relaxed">{nowNote}</p>
+            <p className="text-base leading-relaxed sm:text-lg">{nowNote}</p>
           </StickyNote>
 
           {/* Small hand-drawn doodle illustration tailored to the "brain dump" theme */}
@@ -124,7 +127,7 @@ export function AboutSection() {
           </Float>
         </div>
       </div>
-    </div>
+    </SectionWrapper>
   );
 }
 

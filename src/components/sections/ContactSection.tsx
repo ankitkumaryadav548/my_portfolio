@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 import { portfolioContent } from "@/data/content";
 import { Float } from "@/components/motion/Float";
+import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import {
   HeartDoodle,
   PaperPlaneDoodle,
@@ -156,7 +157,7 @@ export function ContactSection() {
   const msgCount = message.trim().length;
 
   return (
-    <div className="space-y-8 py-2 sm:py-4">
+    <SectionWrapper>
       {/* Section Header */}
       <header className="space-y-2">
         <div className="inline-flex items-center gap-2">
@@ -177,13 +178,10 @@ export function ContactSection() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:items-start">
         {/* Left column: Lined handwritten letter form */}
         <PaperCard showTapeCorners tapeColor="mint" className="bg-[#fdf8ee]">
-          {/* Postage stamp corner */}
+          {/* Letter salutation header */}
           <div className="mb-4 flex items-center justify-between border-b-2 border-dashed border-[#7b7267]/40 pb-3">
             <span className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#24211d]">
               dear {firstName},
-            </span>
-            <span className="rotate-3 rounded-sm border-2 border-dashed border-[#c84b31] bg-[#ffd9c2]/70 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-wider text-[#c84b31]">
-              air mail · LPU
             </span>
           </div>
 
@@ -485,6 +483,6 @@ export function ContactSection() {
           </StickyNote>
         </div>
       </div>
-    </div>
+    </SectionWrapper>
   );
 }
