@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   motion,
@@ -13,6 +13,17 @@ import { HeartDoodle, StarDoodle } from "@/components/sketchbook/Doodles";
 
 type Mood = "idle" | "happy" | "poked";
 
+function subscribeDesktop(callback: () => void): () => void {
+  const mql = window.matchMedia("(min-width: 768px)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(min-width: 768px)").matches;
+}
+
 /**
  * Interactive hand-drawn robot mascot ("Bolty").
  * - Gently walks along the bottom of the screen following the user's cursor X.
@@ -22,6 +33,11 @@ type Mood = "idle" | "happy" | "poked";
  */
 export function RobotMascot() {
   const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    () => true
+  );
   const { name, phrases, pokePhrases } = portfolioContent.mascot;
 
   const [speech, setSpeech] = useState<string | null>(null);
@@ -29,6 +45,7 @@ export function RobotMascot() {
   const [facingLeft, setFacingLeft] = useState(false);
   const [petCount, setPetCount] = useState(0);
   const [isBlinking, setIsBlinking] = useState(false);
+  const [minimized, setMinimized] = useState(false);
 
   const phraseIndexRef = useRef(0);
   const pokeIndexRef = useRef(0);
@@ -40,13 +57,15 @@ export function RobotMascot() {
   const targetX = useMotionValue(0);
   const smoothX = useSpring(targetX, { stiffness: 75, damping: 18, mass: 0.9 });
 
+  const shouldWalk = isDesktop && !prefersReducedMotion && !minimized;
+
   useEffect(() => {
     // Position near bottom-right on mount
     const initialX = Math.max(24, window.innerWidth - 190);
     targetX.set(initialX);
     lastTargetXRef.current = initialX;
 
-    if (prefersReducedMotion) return;
+    if (!shouldWalk) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       // Do not chase the cursor while hovering the robot or when a modal is open
@@ -67,7 +86,7 @@ export function RobotMascot() {
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [prefersReducedMotion, targetX]);
+  }, [shouldWalk, targetX]);
 
   // Periodic cute idle eye blink
   useEffect(() => {
@@ -112,17 +131,32 @@ export function RobotMascot() {
     showBubble(line, "poked");
   };
 
+  if (minimized) {
+    return (
+      <div className="fixed bottom-3 right-3 z-20">
+        <button
+          type="button"
+          onClick={() => setMinimized(false)}
+          aria-label={`Show ${name} the robot`}
+          className="cursor-pointer rounded-full border-2 border-[#24211d] bg-[#a8dadc] px-3 py-1.5 text-xs font-bold text-[#24211d] shadow-[2px_2px_0px_#24211d] hover:bg-[#f4d35e]"
+        >
+          show {name} ↑
+        </button>
+      </div>
+    );
+  }
+
   return (
     <motion.div
-      style={{ x: prefersReducedMotion ? undefined : smoothX }}
+      style={{ x: shouldWalk ? smoothX : undefined }}
       onMouseEnter={() => {
         isHoveredRef.current = true;
       }}
       onMouseLeave={() => {
         isHoveredRef.current = false;
       }}
-      className={`pointer-events-none fixed bottom-3 z-20 flex flex-col items-center select-none ${
-        prefersReducedMotion ? "right-4" : "left-0"
+      className={`pointer-events-none fixed bottom-2 z-20 flex origin-bottom-right scale-[0.82] flex-col items-center select-none md:bottom-3 md:scale-100 ${
+        shouldWalk ? "left-0" : "right-2 md:right-4"
       }`}
     >
       {/* Speech bubble */}
@@ -411,6 +445,17 @@ export function RobotMascot() {
           className="min-h-[26px] min-w-[32px] cursor-pointer rounded px-2 py-0.5 font-medium text-[#c84b31] hover:bg-[#ffd9c2]"
         >
           poke
+        </button>
+        <span aria-hidden="true" className="text-[#7b7267]">
+          ·
+        </span>
+        <button
+          type="button"
+          onClick={() => setMinimized(true)}
+          aria-label={`Hide ${name} the robot`}
+          className="min-h-[26px] min-w-[26px] cursor-pointer rounded px-1.5 py-0.5 font-medium text-[#564f46] hover:bg-[#f6ecd7]"
+        >
+          –
         </button>
       </div>
     </motion.div>

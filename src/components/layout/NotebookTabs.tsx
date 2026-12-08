@@ -45,12 +45,12 @@ export function NotebookTabs({ tabs, activeTab, onSelect }: NotebookTabsProps) {
   return (
     <nav
       aria-label="Notebook sections"
-      className="relative z-20 px-2 md:w-40 md:shrink-0 md:px-0 md:pt-8"
+      className="relative z-20 mb-2.5 px-1 md:mb-0 md:w-40 md:shrink-0 md:px-0 md:pt-8"
     >
       <div
         role="tablist"
         aria-label="Portfolio sections"
-        className="flex flex-wrap items-end gap-1.5 md:flex-col md:items-stretch md:gap-2"
+        className="flex flex-wrap items-center gap-1.5 md:flex-col md:items-stretch md:gap-2"
       >
         {tabs.map((tab, index) => {
           const isActive = tab.id === activeTab;
@@ -68,9 +68,9 @@ export function NotebookTabs({ tabs, activeTab, onSelect }: NotebookTabsProps) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onSelect(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`relative cursor-pointer whitespace-nowrap rounded-t-xl border-2 border-b-0 border-[#24211d] px-3 py-1.5 font-[family-name:var(--font-heading)] text-xl font-bold transition-transform md:rounded-l-xl md:rounded-tr-none md:border-b-2 md:border-r-0 md:px-3.5 md:py-2 md:text-right md:text-2xl ${
+              className={`relative cursor-pointer whitespace-nowrap rounded-xl border-2 border-[#24211d] px-2.5 py-1 font-[family-name:var(--font-heading)] text-lg font-bold transition-transform md:rounded-l-xl md:rounded-r-none md:border-r-0 md:px-3.5 md:py-2 md:text-right md:text-2xl ${
                 isActive
-                  ? "-translate-y-0.5 text-[#24211d] shadow-[2px_-2px_0px_rgba(36,33,29,0.2)] md:translate-y-0 md:-translate-x-0.5 md:shadow-[-3px_3px_0px_rgba(36,33,29,0.22)]"
+                  ? "-translate-y-0.5 text-[#24211d] shadow-[2px_2px_0px_#24211d] md:translate-y-0 md:-translate-x-0.5 md:shadow-[-3px_3px_0px_rgba(36,33,29,0.22)]"
                   : "bg-[#f3e7cf]/85 text-[#564f46] hover:-translate-y-0.5 hover:bg-[#fdf8ee] md:hover:translate-y-0 md:hover:-translate-x-0.5"
               }`}
               style={{
