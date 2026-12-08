@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolioContent } from "@/data/content";
+import { getResumeDownloadUrl } from "@/lib/urls";
 import { Float } from "@/components/motion/Float";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import {
@@ -11,18 +12,6 @@ import {
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
 import { WashiTape } from "@/components/sketchbook/WashiTape";
-
-/**
- * Converts a Google Drive file `/view` link into a direct download URL,
- * or returns the local path (like `/resume.pdf`) as-is.
- */
-function getResumeDownloadUrl(rawUrl: string): string {
-  const driveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-  if (driveMatch && driveMatch[1]) {
-    return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
-  }
-  return rawUrl;
-}
 
 /**
  * Resume section ("paper trail"):

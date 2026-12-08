@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import {
   AnimatePresence,
   MotionConfig,
@@ -374,6 +375,33 @@ function NotebookShellInner({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/recruiter"
+                aria-label="Open plain one-page recruiter view"
+                className="inline-flex cursor-pointer items-center gap-1.5 bg-[#fdf8ee] px-3 py-1.5 text-sm font-medium text-[#24211d] transition-colors hover:bg-[#f4d35e]/55 active:translate-y-0.5 sketch-border-soft"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0"
+                >
+                  <path
+                    d="M7 3.5 H14.5 L18.5 7.5 V20.5 H7 Z"
+                    stroke="#24211d"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M14.5 3.5 V7.5 H18.5 M9.5 12 H16 M9.5 15.5 H14"
+                    stroke="#2d5a88"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>recruiter view</span>
+              </Link>
               <CalmModeToggle />
               <SoundToggle />
             </div>

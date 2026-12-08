@@ -159,3 +159,22 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Clean print / "Save as PDF" layout for Recruiter Mode (/recruiter) */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .recruiter-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
