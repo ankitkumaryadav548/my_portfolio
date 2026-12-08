@@ -60,6 +60,7 @@ interface NotebookShellProps {
   profileImageSrc?: string;
   availableTrainingImages?: Record<string, boolean>;
   availableCertImages?: Record<string, boolean>;
+  availableAchievementImages?: Record<string, boolean>;
 }
 
 /**
@@ -74,6 +75,7 @@ export function NotebookShell({
   profileImageSrc,
   availableTrainingImages = {},
   availableCertImages = {},
+  availableAchievementImages = {},
 }: NotebookShellProps) {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [direction, setDirection] = useState<number>(1);
@@ -239,6 +241,7 @@ export function NotebookShell({
                   ) : activeSection === "certifications" ? (
                     <CertificationsSection
                       availableImages={availableCertImages}
+                      availableAchievementImages={availableAchievementImages}
                       onNavigateTraining={() => handleSelectSection("training")}
                     />
                   ) : activeSection === "resume" ? (

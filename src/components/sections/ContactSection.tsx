@@ -398,9 +398,6 @@ export function ContactSection() {
               {/* Stamp-style social & email links */}
               <a
                 href={`mailto:${email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Send an email to ${email} (opens in new tab)`}
                 className="flex items-center gap-3 rounded-lg border-2 border-dashed border-[#24211d] bg-[#fff2a6]/65 px-3.5 py-2.5 text-base font-medium text-[#24211d] shadow-[2px_2px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#fff2a6]"
               >
                 <FaEnvelope aria-hidden="true" className="h-5 w-5 text-[#c84b31]" />
@@ -414,7 +411,6 @@ export function ContactSection() {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open Ankit Kumar Yadav's GitHub profile (opens in new tab)"
                 className="flex items-center gap-3 rounded-lg border-2 border-dashed border-[#24211d] bg-[#e8e2f6]/65 px-3.5 py-2.5 text-base font-medium text-[#24211d] shadow-[2px_2px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#e8e2f6]"
               >
                 <FaGithub aria-hidden="true" className="h-5 w-5 text-[#24211d]" />
@@ -428,19 +424,18 @@ export function ContactSection() {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open Ankit Kumar Yadav's LinkedIn profile (opens in new tab)"
                 className="flex items-center gap-3 rounded-lg border-2 border-dashed border-[#24211d] bg-[#a8dadc]/55 px-3.5 py-2.5 text-base font-medium text-[#24211d] shadow-[2px_2px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#a8dadc]"
               >
                 <FaLinkedin aria-hidden="true" className="h-5 w-5 text-[#2d5a88]" />
-                <span>LinkedIn</span>
+                <span>LinkedIn (@ankitkumaryadav02)</span>
                 <span aria-hidden="true" className="ml-auto text-sm">
                   ↗
                 </span>
               </a>
             </div>
 
-            {/* Copy email button with "copied!" doodle */}
-            <div className="mt-4 flex flex-wrap items-center gap-3 border-t-2 border-dashed border-[#7b7267]/40 pt-4">
+            {/* Copy email + open in Gmail buttons */}
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t-2 border-dashed border-[#7b7267]/40 pt-4">
               <button
                 type="button"
                 onClick={handleCopyEmail}
@@ -448,6 +443,16 @@ export function ContactSection() {
               >
                 copy email
               </button>
+
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sketch-border-soft sketch-shadow-sm inline-flex items-center gap-1.5 bg-[#fdf8ee] px-3.5 py-1.5 text-sm font-semibold text-[#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#fff2a6]"
+              >
+                <span>open in Gmail</span>
+                <span aria-hidden="true">↗</span>
+              </a>
 
               <AnimatePresence>
                 {copied && (

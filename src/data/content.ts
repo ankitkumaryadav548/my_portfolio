@@ -24,9 +24,9 @@ export const portfolioContent: PortfolioContent = {
     alt: "Ankit Kumar Yadav",
     caption: "fueled by chai, sketches & late-night builds",
     sketchEffect: true, // Set to false to always show normal color photo
-    email: "you@example.com",
+    email: "ankityadavbrand95@gmail.com", // Replace with your Gmail address
     githubUrl: "https://github.com/ankitkumaryadav548",
-    linkedinUrl: "https://linkedin.com/in/yourusername",
+    linkedinUrl: "https://www.linkedin.com/in/ankitkumaryadav02/",
     resumePath:
       "https://drive.google.com/file/d/1BGk2FJjYTMh7tflkwVALxKihHv7-G-fa/view",
   },
@@ -635,6 +635,39 @@ export const portfolioContent: PortfolioContent = {
         image: "/certifications/OOPs11_certficate-1.png",
         skills: ["OOP", "Classes & Objects", "Inheritance"],
         badgeColor: "#d6cdea",
+      },
+    ],
+  },
+
+  achievements: {
+    heading: "achievements",
+    items: [
+      {
+        id: "competitive-programming-leetcode-codechef",
+        title: "Competitive Programming · LeetCode, CodeChef & GeeksforGeeks",
+        description:
+          "Solved 500+ DSA problems on LeetCode, CodeChef, and GeeksforGeeks, and earned the LeetCode 100 Days Badge for consistent problem solving over 100+ days.",
+        year: "2026",
+        type: "coding-profile",
+        links: [
+          { label: "LeetCode", url: "https://leetcode.com/u/Ankityadav54/" },
+          { label: "CodeChef", url: "https://www.codechef.com/users/ankit_6191" },
+          {
+            label: "GeeksforGeeks",
+            url: "https://www.geeksforgeeks.org/profile/ankityadavvak6",
+          },
+        ],
+      },
+      {
+        id: "code-flux-2026-hackathon",
+        title: "Code Flux 2026 Hackathon — Finalist",
+        description:
+          "Reached the final round of LPU's 36-hour hackathon (Sep 2026) with Civic Connect, collaborating in a team of four to build a MERN-based local issue platform.",
+        year: "2026",
+        type: "hackathon",
+        proofUrl:
+          "https://drive.google.com/file/d/1qXtyUOcIN0DLvghHCY8tVZdensZjY9G3/view",
+        githubUrl: "https://github.com/ankitkumaryadav548/CivicConnect-Project",
       },
     ],
   },

@@ -42,33 +42,19 @@ function resolveProfileImage(): {
   };
 }
 
-function resolveTrainingImages(): Record<string, boolean> {
+function resolvePublicImageMap(
+  entries: { id: string; imagePath?: string }[]
+): Record<string, boolean> {
   const publicDir = path.join(process.cwd(), "public");
   const result: Record<string, boolean> = {};
 
-  for (const item of portfolioContent.training.items) {
-    if (!item.certificateImage) {
-      result[item.id] = false;
+  for (const entry of entries) {
+    if (!entry.imagePath) {
+      result[entry.id] = false;
       continue;
     }
-    const rel = item.certificateImage.replace(/^\/+/, "");
-    result[item.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
-  }
-
-  return result;
-}
-
-function resolveCertificationImages(): Record<string, boolean> {
-  const publicDir = path.join(process.cwd(), "public");
-  const result: Record<string, boolean> = {};
-
-  for (const cert of portfolioContent.certifications.items) {
-    if (!cert.image) {
-      result[cert.id] = false;
-      continue;
-    }
-    const rel = cert.image.replace(/^\/+/, "");
-    result[cert.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
+    const rel = entry.imagePath.replace(/^\/+/, "");
+    result[entry.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
   }
 
   return result;
@@ -76,8 +62,24 @@ function resolveCertificationImages(): Record<string, boolean> {
 
 export default function HomePage() {
   const { hasProfileImage, profileImageSrc } = resolveProfileImage();
-  const availableTrainingImages = resolveTrainingImages();
-  const availableCertImages = resolveCertificationImages();
+  const availableTrainingImages = resolvePublicImageMap(
+    portfolioContent.training.items.map((item) => ({
+      id: item.id,
+      imagePath: item.certificateImage,
+    }))
+  );
+  const availableCertImages = resolvePublicImageMap(
+    portfolioContent.certifications.items.map((cert) => ({
+      id: cert.id,
+      imagePath: cert.image,
+    }))
+  );
+  const availableAchievementImages = resolvePublicImageMap(
+    portfolioContent.achievements.items.map((ach) => ({
+      id: ach.id,
+      imagePath: ach.image,
+    }))
+  );
 
   return (
     <NotebookShell
@@ -85,6 +87,7 @@ export default function HomePage() {
       profileImageSrc={profileImageSrc}
       availableTrainingImages={availableTrainingImages}
       availableCertImages={availableCertImages}
+      availableAchievementImages={availableAchievementImages}
     />
   );
 }

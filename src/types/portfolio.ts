@@ -86,6 +86,26 @@ export interface CertificationItem {
   badgeColor?: string;
 }
 
+export type AchievementType =
+  | "hackathon"
+  | "contest"
+  | "coding-profile"
+  | "academic"
+  | "leadership"
+  | "other";
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  description: string;
+  year: string;
+  type: AchievementType;
+  proofUrl?: string;
+  githubUrl?: string;
+  links?: { label: string; url: string }[];
+  image?: string;
+}
+
 export interface PortfolioContent {
   seo: {
     title: string;
@@ -152,6 +172,10 @@ export interface PortfolioContent {
     heading: string;
     subheading: string;
     items: CertificationItem[];
+  };
+  achievements: {
+    heading: string;
+    items: AchievementItem[];
   };
   resume: {
     heading: string;

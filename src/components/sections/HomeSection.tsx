@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 import { portfolioContent } from "@/data/content";
 import type { SectionId } from "@/types/portfolio";
 import {
@@ -31,8 +32,9 @@ export function HomeSection({
   hasProfileImage = false,
   profileImageSrc,
 }: HomeSectionProps) {
-  const { name, tagline, homeHint, targetRole, college } =
+  const { name, tagline, homeHint, targetRole, college, email, githubUrl, linkedinUrl } =
     portfolioContent.profile;
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
   return (
     <div className="flex flex-col justify-between gap-8 py-2 sm:py-6">
@@ -88,6 +90,42 @@ export function HomeSection({
                   {item.label} →
                 </button>
               ))}
+            </div>
+
+            {/* Clickable GitHub, LinkedIn & Gmail stamp links */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border-2 border-dashed border-[#24211d] bg-[#fdf8ee] px-3 py-1 text-sm font-semibold text-[#24211d] shadow-[1.5px_1.5px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#e8e2f6]"
+              >
+                <FaGithub aria-hidden="true" className="h-4 w-4 text-[#24211d]" />
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border-2 border-dashed border-[#24211d] bg-[#fdf8ee] px-3 py-1 text-sm font-semibold text-[#24211d] shadow-[1.5px_1.5px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#a8dadc]"
+              >
+                <FaLinkedin aria-hidden="true" className="h-4 w-4 text-[#2d5a88]" />
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border-2 border-dashed border-[#24211d] bg-[#fdf8ee] px-3 py-1 text-sm font-semibold text-[#24211d] shadow-[1.5px_1.5px_0px_#24211d] transition-transform hover:-translate-y-0.5 hover:bg-[#fff2a6]"
+              >
+                <FaEnvelope aria-hidden="true" className="h-4 w-4 text-[#c84b31]" />
+                <span>Gmail</span>
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>

@@ -364,6 +364,49 @@ export function GradCapDoodle({
 }
 
 /**
+ * Original inline SVG gold medal & ribbon doodle for the Achievements shelf.
+ */
+export function MedalDoodle({
+  className = "w-7 h-7",
+  color = "#f4d35e",
+}: DoodleProps) {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Top ribbon V-straps */}
+      <path
+        d="M11 4 L15 14 M25 4 L21 14 M11 4 H25"
+        stroke="#c84b31"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Medal coin */}
+      <circle
+        cx="18"
+        cy="22"
+        r="10"
+        fill={color}
+        stroke="#24211d"
+        strokeWidth="2.2"
+      />
+      {/* Tiny inner star */}
+      <path
+        d="M18 16.5 L19.6 20 L23.4 20.3 L20.5 22.8 L21.4 26.5 L18 24.5 L14.6 26.5 L15.5 22.8 L12.6 20.3 L16.4 20 Z"
+        fill="#fdf8ee"
+        stroke="#24211d"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
  * Renders any named doodle type from content.ts for background layers.
  */
 export function RenderDoodle({
