@@ -8,6 +8,7 @@ interface NotebookTabsProps {
   tabs: NavTab[];
   activeTab: SectionId;
   onSelect: (id: SectionId) => void;
+  isTurning?: boolean;
 }
 
 /**
@@ -15,14 +16,22 @@ interface NotebookTabsProps {
  * - Renders as a vertical divider rail on the left side of the notebook (md+).
  * - Wraps cleanly above the page on narrow mobile screens so content stays wide.
  * - Supports full keyboard arrow navigation (ArrowUp/Down/Left/Right/Home/End).
+ * - Disables clicks during an active page turn to prevent rapid double-click glitches.
  */
-export function NotebookTabs({ tabs, activeTab, onSelect }: NotebookTabsProps) {
+export function NotebookTabs({
+  tabs,
+  activeTab,
+  onSelect,
+  isTurning = false,
+}: NotebookTabsProps) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
+    if (isTurning) return;
+
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       nextIndex = (index + 1) % tabs.length;
@@ -66,12 +75,17 @@ export function NotebookTabs({ tabs, activeTab, onSelect }: NotebookTabsProps) {
               aria-selected={isActive}
               aria-controls={`panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
-              onClick={() => onSelect(tab.id)}
+              disabled={isTurning}
+              onClick={() => {
+                if (!isTurning) onSelect(tab.id);
+              }}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`relative cursor-pointer whitespace-nowrap rounded-xl border-2 border-[#24211d] px-2.5 py-1 font-[family-name:var(--font-heading)] text-lg font-bold transition-transform md:rounded-l-xl md:rounded-r-none md:border-r-0 md:px-3.5 md:py-2 md:text-right md:text-2xl ${
+              className={`relative whitespace-nowrap rounded-xl border-2 border-[#24211d] px-2.5 py-1 font-[family-name:var(--font-heading)] text-lg font-bold transition-transform disabled:cursor-wait md:rounded-l-xl md:rounded-r-none md:border-r-0 md:px-3.5 md:py-2 md:text-right md:text-2xl ${
+                isTurning ? "cursor-wait" : "cursor-pointer"
+              } ${
                 isActive
                   ? "-translate-y-0.5 text-[#24211d] shadow-[2px_2px_0px_#24211d] md:translate-y-0 md:-translate-x-0.5 md:shadow-[-3px_3px_0px_rgba(36,33,29,0.22)]"
-                  : "bg-[#f3e7cf]/85 text-[#564f46] hover:-translate-y-0.5 hover:bg-[#fdf8ee] md:hover:translate-y-0 md:hover:-translate-x-0.5"
+                  : "bg-[#f3e7cf]/85 text-[#564f46] hover:-translate-y-0.5 hover:bg-[#fdf8ee] disabled:hover:translate-y-0 md:hover:translate-y-0 md:hover:-translate-x-0.5 md:disabled:hover:translate-x-0"
               }`}
               style={{
                 backgroundColor: isActive ? tab.tabColor : undefined,

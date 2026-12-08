@@ -24,7 +24,7 @@ type FilterOption = "All" | SkillCategory;
 const CATEGORIES: FilterOption[] = [
   "All",
   "Languages",
-  "Frontend",
+  "UI & Frameworks",
   "Backend",
   "Database",
   "Tools",
@@ -33,7 +33,7 @@ const CATEGORIES: FilterOption[] = [
 
 const CATEGORY_COLORS: Record<SkillCategory, string> = {
   Languages: "#f4d35e",
-  Frontend: "#a8dadc",
+  "UI & Frameworks": "#a8dadc",
   Backend: "#b8e0d2",
   Database: "#cdeac0",
   Tools: "#f5b995",

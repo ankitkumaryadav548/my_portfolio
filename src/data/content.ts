@@ -8,9 +8,9 @@ import type { PortfolioContent } from "@/types/portfolio";
  */
 export const portfolioContent: PortfolioContent = {
   seo: {
-    title: "Ankit Kumar Yadav — CSE Student at LPU | Full-Stack / Frontend Engineer",
+    title: "Ankit Kumar Yadav — CSE Student at LPU | Full-Stack Developer",
     description:
-      "Hand-drawn sketchbook portfolio of Ankit Kumar Yadav, a CSE student at LPU (Lovely Professional University, 2024–2028) and aspiring Full-Stack / Frontend Engineer. Explore projects, DSA training, skills, certifications, and resume.",
+      "Hand-drawn sketchbook portfolio of Ankit Kumar Yadav, a CSE student at LPU (Lovely Professional University, 2024–2028) and aspiring Full-Stack Developer. Explore projects, DSA training, skills, certifications, and resume.",
     siteUrl: "https://ankit-portfolio-dev90.vercel.app/",
   },
 
@@ -18,7 +18,7 @@ export const portfolioContent: PortfolioContent = {
     name: "Ankit Kumar Yadav",
     tagline: "sketching ideas into fast, cozy web apps.",
     college: "Lovely Professional University · CSE · 2024–2028",
-    targetRole: "Full-Stack / Frontend Engineer",
+    targetRole: "Full-Stack Developer",
     homeHint: "flip a tab above (or tap around) to start exploring",
     image: "/Profile.jpg.png",
     alt: "Ankit Kumar Yadav",
@@ -213,10 +213,10 @@ export const portfolioContent: PortfolioContent = {
         problem:
           "Cities need one system to manage traffic flow, emergency response and public utility allocation instead of separate tools.",
         built: [
-          "React + Vite frontend with 8 admin modules (Dashboard, Emergency, Citizens, Departments, Navigation, Booking, Traffic, Utility) and a separate citizen view",
+          "React + Vite web app with 8 admin modules (Dashboard, Emergency, Citizens, Departments, Navigation, Booking, Traffic, Utility) and a separate citizen view",
           "Node.js/Express API with JWT auth, role-based access and Socket.io real-time events",
           "Java Spring Boot DSA engine implementing Dijkstra, A* pathfinding and Kruskal's MST, called by the API over REST",
-          "MongoDB database, deployed across Vercel (frontend), Render (API) and Railway (engine)",
+          "MongoDB database, deployed across Vercel (client), Render (API) and Railway (engine)",
         ],
         coolDetail: "three separate services (React, Node, Java) working together.",
         featured: true,
@@ -326,34 +326,34 @@ export const portfolioContent: PortfolioContent = {
         ],
       },
 
-      // Frontend
+      // UI & Frameworks
       {
         name: "React",
-        category: "Frontend",
+        category: "UI & Frameworks",
         icon: "react",
         usedIn: ["CivicConnect", "Blood Donation Portal", "SCMS"],
       },
       {
         name: "Next.js",
-        category: "Frontend",
+        category: "UI & Frameworks",
         icon: "nextjs",
         usedIn: ["Campus Compass", "NestMate"],
       },
       {
         name: "Tailwind CSS",
-        category: "Frontend",
+        category: "UI & Frameworks",
         icon: "tailwindcss",
         usedIn: ["Campus Compass", "NestMate", "CivicConnect", "SCMS"],
       },
       {
         name: "Framer Motion",
-        category: "Frontend",
+        category: "UI & Frameworks",
         icon: "framermotion",
         usedIn: ["Campus Compass"],
       },
       {
         name: "Vite",
-        category: "Frontend",
+        category: "UI & Frameworks",
         icon: "vite",
         usedIn: ["SCMS", "CivicConnect"],
       },

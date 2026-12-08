@@ -61,7 +61,7 @@ export interface TrainingItem {
 
 export type SkillCategory =
   | "Languages"
-  | "Frontend"
+  | "UI & Frameworks"
   | "Backend"
   | "Database"
   | "Tools"
