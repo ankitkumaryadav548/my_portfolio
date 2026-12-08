@@ -17,8 +17,8 @@ export function CalmModeToggle() {
       aria-pressed={calmMode}
       aria-label={
         calmMode
-          ? "Turn off calm mode (resume gentle floating)"
-          : "Turn on calm mode (pause floating animations)"
+          ? "calm: on — resume gentle floating"
+          : "calm: off — pause floating animations"
       }
       className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-sm font-medium transition-transform active:translate-y-0.5 sketch-border-soft ${
         calmMode

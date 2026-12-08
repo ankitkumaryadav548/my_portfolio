@@ -75,11 +75,15 @@ export interface SkillItem {
 }
 
 export interface CertificationItem {
+  id: string;
   name: string;
   issuer: string;
   year: string;
-  credentialUrl: string;
-  badgeColor: string;
+  credentialUrl?: string;
+  image?: string;
+  skills?: string[];
+  trainingId?: string;
+  badgeColor?: string;
 }
 
 export interface PortfolioContent {

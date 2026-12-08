@@ -23,32 +23,28 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
       const id = window.setTimeout(() => {
         setVisible(false);
         onComplete();
-      }, 150);
+      }, 100);
       return () => window.clearTimeout(id);
     }
 
-    const durationMs = 1550;
+    // Step counters cleanly at ~65ms intervals (lightweight on mobile CPU)
+    const durationMs = 780;
     const start = performance.now();
-    let frameId = 0;
-
-    const tick = (now: number) => {
-      const ratio = Math.min(1, (now - start) / durationMs);
-      // Ease-out cubic for tactile counter slowdown near 100%
+    const interval = window.setInterval(() => {
+      const ratio = Math.min(1, (performance.now() - start) / durationMs);
       const eased = 1 - Math.pow(1 - ratio, 3);
       setProgress(eased);
 
-      if (ratio < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
+      if (ratio >= 1) {
+        window.clearInterval(interval);
         window.setTimeout(() => {
           setVisible(false);
           onComplete();
-        }, 280);
+        }, 160);
       }
-    };
+    }, 65);
 
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    return () => window.clearInterval(interval);
   }, [onComplete, prefersReducedMotion]);
 
   const handleSkip = () => {
@@ -62,11 +58,11 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
         <motion.div
           key="intro-loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#e9dfc9]/95 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#e9dfc9]/95 p-4"
         >
           <div className="relative w-full max-w-md notebook-paper sketch-border sketch-shadow p-6 sm:p-8">
             <div className="mb-4 flex items-center justify-between">
@@ -79,7 +75,7 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
               <button
                 type="button"
                 onClick={handleSkip}
-                className="text-sm text-[#564f46] underline decoration-dashed underline-offset-4 hover:text-[#c84b31] cursor-pointer"
+                className="min-h-[32px] px-2 text-sm text-[#564f46] underline decoration-dashed underline-offset-4 hover:text-[#c84b31] cursor-pointer"
               >
                 skip
               </button>
@@ -92,7 +88,6 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
             <div className="space-y-3.5">
               {portfolioContent.loader.counters.map((item) => {
                 const current = Math.round(item.target * progress);
-                const percent = Math.round(progress * 100);
 
                 return (
                   <div key={item.label} className="space-y-1">
@@ -108,9 +103,9 @@ export function IntroLoader({ onComplete }: IntroLoaderProps) {
                     </div>
                     <div className="h-3 w-full overflow-hidden rounded-full border-2 border-[#24211d] bg-[#fdf8ee]">
                       <div
-                        className="h-full transition-[width] duration-75"
+                        className="h-full origin-left transition-transform duration-75"
                         style={{
-                          width: `${percent}%`,
+                          transform: `scaleX(${progress})`,
                           backgroundColor: item.color,
                         }}
                       />

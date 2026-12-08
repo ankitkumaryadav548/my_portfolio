@@ -393,12 +393,12 @@ export function RobotMascot() {
         </svg>
       </motion.button>
 
-      {/* Tiny "try to pet / poke" bar */}
-      <div className="pointer-events-auto -mt-1 flex items-center gap-1 rounded-full border-2 border-[#24211d] bg-[#fdf8ee]/95 px-2 py-0.5 text-xs shadow-[2px_2px_0px_#24211d]">
+      {/* Tiny "try to pet / poke" bar (24px+ touch targets for accessibility) */}
+      <div className="pointer-events-auto mt-1 flex items-center gap-1.5 rounded-full border-2 border-[#24211d] bg-[#fdf8ee]/95 px-2.5 py-0.5 text-xs shadow-[2px_2px_0px_#24211d]">
         <button
           type="button"
           onClick={handlePet}
-          className="cursor-pointer rounded px-1.5 py-0.5 font-medium text-[#24211d] hover:bg-[#d7f3e8]"
+          className="min-h-[26px] min-w-[30px] cursor-pointer rounded px-2 py-0.5 font-medium text-[#24211d] hover:bg-[#d7f3e8]"
         >
           pet
         </button>
@@ -408,7 +408,7 @@ export function RobotMascot() {
         <button
           type="button"
           onClick={handlePoke}
-          className="cursor-pointer rounded px-1.5 py-0.5 font-medium text-[#c84b31] hover:bg-[#ffd9c2]"
+          className="min-h-[26px] min-w-[32px] cursor-pointer rounded px-2 py-0.5 font-medium text-[#c84b31] hover:bg-[#ffd9c2]"
         >
           poke
         </button>

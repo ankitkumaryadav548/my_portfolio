@@ -10,18 +10,22 @@ import { IntroLoader } from "./IntroLoader";
 import { NotebookTabs } from "./NotebookTabs";
 import { SoundToggle } from "./SoundToggle";
 import { CalmModeToggle } from "@/components/motion/CalmModeToggle";
-import { Float } from "@/components/motion/Float";
-import { FloatingDoodles } from "@/components/motion/FloatingDoodles";
 import { SketchMotionProvider } from "@/components/motion/MotionContext";
 import {
   PageCornerDoodles,
-  RenderDoodle,
   SpiralCoil,
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
-import { PaperCard } from "@/components/sketchbook/PaperCard";
 import { HomeSection } from "@/components/sections/HomeSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+
+const FloatingDoodles = dynamic(
+  () =>
+    import("@/components/motion/FloatingDoodles").then(
+      (m) => m.FloatingDoodles
+    ),
+  { ssr: false }
+);
 
 const ProjectsSection = dynamic(() =>
   import("@/components/sections/ProjectsSection").then((m) => m.ProjectsSection)
@@ -31,6 +35,17 @@ const TrainingSection = dynamic(() =>
 );
 const SkillsSection = dynamic(() =>
   import("@/components/sections/SkillsSection").then((m) => m.SkillsSection)
+);
+const ResumeSection = dynamic(() =>
+  import("@/components/sections/ResumeSection").then((m) => m.ResumeSection)
+);
+const CertificationsSection = dynamic(() =>
+  import("@/components/sections/CertificationsSection").then(
+    (m) => m.CertificationsSection
+  )
+);
+const ContactSection = dynamic(() =>
+  import("@/components/sections/ContactSection").then((m) => m.ContactSection)
 );
 
 const RobotMascot = dynamic(
@@ -44,6 +59,7 @@ interface NotebookShellProps {
   hasProfileImage?: boolean;
   profileImageSrc?: string;
   availableTrainingImages?: Record<string, boolean>;
+  availableCertImages?: Record<string, boolean>;
 }
 
 /**
@@ -57,6 +73,7 @@ export function NotebookShell({
   hasProfileImage = false,
   profileImageSrc,
   availableTrainingImages = {},
+  availableCertImages = {},
 }: NotebookShellProps) {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [direction, setDirection] = useState<number>(1);
@@ -116,24 +133,29 @@ export function NotebookShell({
     setPendingProjectId(null);
   }, []);
 
-  const activeTabMeta = portfolioContent.navigation.find(
+  const activeTabIndex = portfolioContent.navigation.findIndex(
     (t) => t.id === activeSection
   );
+  const activeTabMeta = portfolioContent.navigation[activeTabIndex];
+  const pageNumber = activeTabIndex >= 0 ? activeTabIndex + 1 : 1;
+  const totalPages = portfolioContent.navigation.length;
 
   return (
     <MotionConfig reducedMotion="user">
       <SketchMotionProvider>
         {!loaderDone && <IntroLoader onComplete={handleLoaderComplete} />}
 
-        {/* Per-section drifting background doodles (fades smoothly on tab change) */}
-        <AnimatePresence mode="wait">
-          <FloatingDoodles key={activeSection} section={activeSection} />
-        </AnimatePresence>
+        {/* Per-section drifting background doodles (mounted after splash for snappy TBT) */}
+        {loaderDone && (
+          <AnimatePresence mode="wait">
+            <FloatingDoodles key={activeSection} section={activeSection} />
+          </AnimatePresence>
+        )}
 
         <div className="relative z-10 min-h-screen px-3 pb-28 pt-5 sm:px-6 sm:pt-8 md:pt-10">
           <div className="mx-auto flex w-full max-w-6xl flex-col">
             {/* Top utility strip above the notebook */}
-            <header className="mb-3 flex flex-wrap items-center justify-between gap-3 px-2 md:pl-36">
+            <header className="mb-3 flex flex-wrap items-center justify-between gap-3 px-2 md:pl-40">
               <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base text-[#564f46]">
                 <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#24211d] bg-[#fdf8ee] px-3 py-0.5 font-medium text-[#24211d] sketch-shadow-sm">
                   <StarDoodle className="h-4 w-4" color="#f4d35e" />
@@ -157,13 +179,8 @@ export function NotebookShell({
               onSelect={handleSelectSection}
             />
 
-            {/* Spiral-bound notebook sheet */}
-            <main
-              id={`panel-${activeSection}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${activeSection}`}
-              className="relative min-h-[560px] flex-1 overflow-hidden rounded-b-2xl rounded-tr-2xl border-2 border-[#24211d] notebook-paper shadow-[6px_8px_0px_rgba(36,33,29,0.9)] md:rounded-2xl"
-            >
+            {/* Spiral-bound notebook sheet (keeps <main> landmark intact) */}
+            <main className="relative min-h-[560px] flex-1 overflow-hidden rounded-b-2xl rounded-tr-2xl border-2 border-[#24211d] notebook-paper shadow-[6px_8px_0px_rgba(36,33,29,0.9)] md:rounded-2xl">
             {/* Left spiral rings (visible on md+ screens) */}
             <div
               aria-hidden="true"
@@ -183,7 +200,12 @@ export function NotebookShell({
             <PageCornerDoodles />
 
             {/* Smooth paper-slide transition between notebook tabs */}
-            <div className="relative z-10 p-6 sm:p-10 md:pl-20 md:pr-12">
+            <div
+              id={`panel-${activeSection}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${activeSection}`}
+              className="relative z-10 p-6 sm:p-10 md:pl-20 md:pr-12"
+            >
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.section
                   key={activeSection}
@@ -214,11 +236,15 @@ export function NotebookShell({
                     />
                   ) : activeSection === "skills" ? (
                     <SkillsSection onOpenProject={handleOpenProjectFromSection} />
-                  ) : (
-                    <SectionStub
-                      section={activeSection}
-                      tabLabel={activeTabMeta?.label ?? activeSection}
+                  ) : activeSection === "certifications" ? (
+                    <CertificationsSection
+                      availableImages={availableCertImages}
+                      onNavigateTraining={() => handleSelectSection("training")}
                     />
+                  ) : activeSection === "resume" ? (
+                    <ResumeSection />
+                  ) : (
+                    <ContactSection />
                   )}
                 </motion.section>
               </AnimatePresence>
@@ -226,55 +252,22 @@ export function NotebookShell({
             </main>
           </div>
 
-          <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 px-2 text-sm text-[#564f46] md:pl-36">
+          <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 px-2 text-sm text-[#564f46] md:pl-40">
             <span>
               handcrafted notebook by{" "}
               <strong className="text-[#24211d]">
                 {portfolioContent.profile.name}
               </strong>
             </span>
-            <span>all text lives in src/data/content.ts</span>
+            <span className="rounded-md border border-dashed border-[#7b7267] bg-[#fdf8ee]/80 px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-xs font-medium text-[#24211d]">
+              pg. {pageNumber} of {totalPages} · {activeTabMeta?.label ?? activeSection}
+            </span>
           </footer>
         </div>
         </div>
 
-        <RobotMascot />
+        {loaderDone && <RobotMascot />}
       </SketchMotionProvider>
     </MotionConfig>
-  );
-}
-
-/**
- * Placeholder for upcoming stages while we build one section at a time.
- */
-function SectionStub({
-  section,
-  tabLabel,
-}: {
-  section: SectionId;
-  tabLabel: string;
-}) {
-  const doodleKind = portfolioContent.sectionDoodles[section][0];
-
-  return (
-    <div className="flex flex-col items-start gap-6 py-6">
-      <div className="flex items-center gap-3">
-        <span className="marker-highlight font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2d5a88]">
-          tab: {tabLabel}
-        </span>
-        <Float amplitude={4} rotate={3}>
-          <RenderDoodle kind={doodleKind} className="h-6 w-6" />
-        </Float>
-      </div>
-      <h2 className="font-[family-name:var(--font-heading)] text-4xl font-bold text-[#24211d] sm:text-5xl">
-        {tabLabel} page — coming up next
-      </h2>
-      <PaperCard showTapeCorners floatTape tapeColor="peach" className="max-w-xl">
-        <p className="text-lg text-[#564f46]">
-          We&apos;re building each section one at a time. Review the floating
-          doodles and transitions here, then we&apos;ll sketch out this tab!
-        </p>
-      </PaperCard>
-    </div>
   );
 }

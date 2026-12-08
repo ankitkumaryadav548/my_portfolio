@@ -105,7 +105,7 @@ export function HomeSection({
 
       {/* Bottom cozy desk doodle + field guide */}
       <div className="grid gap-5 pt-2 sm:grid-cols-2 sm:items-center">
-        <StickyNote title="quick field guide" color="mint" rotate={-1}>
+        <StickyNote title="quick field guide" headingAs="h2" color="mint" rotate={-1}>
           <p>
             Flip through the colored tabs up top — or click{" "}
             <strong>{portfolioContent.mascot.name}</strong> the little robot

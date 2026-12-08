@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { portfolioContent } from "@/data/content";
 
-export const alt = `${portfolioContent.profile.name} — Sketchbook Portfolio`;
+export const alt = `${portfolioContent.profile.name} — CSE student at LPU | ${portfolioContent.profile.targetRole}`;
 export const size = {
   width: 1200,
   height: 630,
@@ -13,7 +13,7 @@ export const contentType = "image/png";
  * matching the cream-paper sketchbook aesthetic.
  */
 export default function OpenGraphImage() {
-  const { name, tagline, targetRole, college } = portfolioContent.profile;
+  const { name, tagline, targetRole } = portfolioContent.profile;
 
   return new ImageResponse(
     (
@@ -50,7 +50,9 @@ export default function OpenGraphImage() {
           >
             {targetRole}
           </span>
-          <span style={{ fontSize: 22, color: "#564f46" }}>{college}</span>
+          <span style={{ fontSize: 22, color: "#564f46" }}>
+            CSE student at LPU (2024–2028)
+          </span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

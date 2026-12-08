@@ -6,6 +6,7 @@ import { WashiTape } from "./WashiTape";
 
 interface StickyNoteProps {
   title?: string;
+  headingAs?: "h2" | "h3";
   children: React.ReactNode;
   color?: "yellow" | "peach" | "mint" | "lavender";
   rotate?: number;
@@ -26,12 +27,14 @@ const NOTE_COLORS: Record<NonNullable<StickyNoteProps["color"]>, string> = {
  */
 export function StickyNote({
   title,
+  headingAs = "h3",
   children,
   color = "yellow",
   rotate = 1.5,
   float = true,
   className = "",
 }: StickyNoteProps) {
+  const HeadingTag = headingAs;
   const note = (
     <aside
       style={{ transform: `rotate(${rotate}deg)` }}
@@ -41,9 +44,9 @@ export function StickyNote({
         <WashiTape color="kraft" rotate={-2} className="h-5 w-20" />
       </div>
       {title && (
-        <h3 className="mb-1.5 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#24211d]">
+        <HeadingTag className="mb-1.5 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#24211d]">
           {title}
-        </h3>
+        </HeadingTag>
       )}
       <div className="text-base leading-relaxed text-[#24211d]">{children}</div>
     </aside>

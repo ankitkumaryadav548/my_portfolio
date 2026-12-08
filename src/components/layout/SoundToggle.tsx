@@ -27,7 +27,11 @@ export function SoundToggle() {
       type="button"
       onClick={handleToggle}
       aria-pressed={enabled}
-      aria-label={enabled ? "Mute cozy notebook audio" : "Play cozy notebook audio"}
+      aria-label={
+        enabled
+          ? "music: on — mute cozy notebook audio"
+          : "music: off — play cozy notebook audio"
+      }
       className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium transition-transform active:translate-y-0.5 sketch-border-soft cursor-pointer ${
         enabled
           ? "bg-[#cdeac0] text-[#24211d] sketch-shadow-sm"

@@ -58,15 +58,33 @@ function resolveTrainingImages(): Record<string, boolean> {
   return result;
 }
 
+function resolveCertificationImages(): Record<string, boolean> {
+  const publicDir = path.join(process.cwd(), "public");
+  const result: Record<string, boolean> = {};
+
+  for (const cert of portfolioContent.certifications.items) {
+    if (!cert.image) {
+      result[cert.id] = false;
+      continue;
+    }
+    const rel = cert.image.replace(/^\/+/, "");
+    result[cert.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
+  }
+
+  return result;
+}
+
 export default function HomePage() {
   const { hasProfileImage, profileImageSrc } = resolveProfileImage();
   const availableTrainingImages = resolveTrainingImages();
+  const availableCertImages = resolveCertificationImages();
 
   return (
     <NotebookShell
       hasProfileImage={hasProfileImage}
       profileImageSrc={profileImageSrc}
       availableTrainingImages={availableTrainingImages}
+      availableCertImages={availableCertImages}
     />
   );
 }

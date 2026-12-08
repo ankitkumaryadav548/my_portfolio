@@ -188,34 +188,21 @@ export function ProfilePolaroid({ hasImage, imageSrc }: ProfilePolaroidProps) {
 
   return (
     <div className="relative mx-auto w-full max-w-[235px] sm:max-w-[270px] lg:max-w-[300px]">
-      {/* Hidden SVG filter definition for the pencil-sketch photo effect */}
+      {/* Hidden SVG filter definition for lightweight pencil-ink contrast */}
       <svg aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
         <defs>
           <filter id="pencil-sketch-filter">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.04"
-              numOctaves="2"
-              result="paperNoise"
-            />
             <feColorMatrix
               in="SourceGraphic"
               type="saturate"
               values="0"
               result="gray"
             />
-            <feComponentTransfer in="gray" result="inkContrast">
-              <feFuncR type="linear" slope="1.25" intercept="-0.08" />
-              <feFuncG type="linear" slope="1.25" intercept="-0.08" />
-              <feFuncB type="linear" slope="1.25" intercept="-0.08" />
+            <feComponentTransfer in="gray">
+              <feFuncR type="linear" slope="1.28" intercept="-0.08" />
+              <feFuncG type="linear" slope="1.28" intercept="-0.08" />
+              <feFuncB type="linear" slope="1.28" intercept="-0.08" />
             </feComponentTransfer>
-            <feDisplacementMap
-              in="inkContrast"
-              in2="paperNoise"
-              scale="1.8"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
           </filter>
         </defs>
       </svg>
@@ -323,8 +310,9 @@ export function ProfilePolaroid({ hasImage, imageSrc }: ProfilePolaroidProps) {
               <Image
                 src={activeImageSrc}
                 alt={alt}
-                width={360}
-                height={360}
+                width={280}
+                height={280}
+                sizes="(max-width: 640px) 220px, 280px"
                 priority
                 unoptimized={Boolean(overrides.imageDataUrl)}
                 onError={() => setImageError(true)}
@@ -353,9 +341,12 @@ export function ProfilePolaroid({ hasImage, imageSrc }: ProfilePolaroidProps) {
                 />
               )}
 
-              {/* Small accessible hint badge for sketch/color toggle */}
+              {/* Decorative hint badge for sketch/color toggle (aria-label handles screen readers) */}
               {activeSketchEffect && (
-                <span className="absolute bottom-2 right-2 rounded-md border border-[#24211d] bg-[#fdf8ee]/95 px-2 py-0.5 text-xs font-medium text-[#24211d] shadow-[1.5px_1.5px_0px_#24211d]">
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2 right-2 rounded-md border border-[#24211d] bg-[#fdf8ee]/95 px-2 py-0.5 text-xs font-medium text-[#24211d] shadow-[1.5px_1.5px_0px_#24211d]"
+                >
                   {showSketchFilter
                     ? "sketch · tap for color"
                     : "color · tap for sketch"}
