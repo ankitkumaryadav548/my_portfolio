@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ProjectItem } from "@/types/portfolio";
@@ -8,11 +8,13 @@ import {
   SquiggleDoodle,
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
+import { ProjectScreenshotsGallery } from "@/components/sketchbook/ProjectScreenshotsGallery";
 import { StickyNote } from "@/components/sketchbook/StickyNote";
 import { WashiTape } from "@/components/sketchbook/WashiTape";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  availableMediaMap?: Record<string, boolean>;
   onClose: () => void;
 }
 
@@ -28,12 +30,30 @@ const emptySubscribe = () => () => {};
  * - Traps Tab / Shift+Tab keyboard focus inside the dialog
  * - Restores focus to the triggering card element on close
  */
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  availableMediaMap = {},
+  onClose,
+}: ProjectModalProps) {
   const prefersReducedMotion = useReducedMotion();
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const [lightboxState, setLightboxState] = useState<{
+    projectId: string;
+    index: number;
+  } | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const lightboxOpenRef = useRef(false);
+
+  const lightboxIndex =
+    project && lightboxState?.projectId === project.id
+      ? lightboxState.index
+      : null;
+
+  useEffect(() => {
+    lightboxOpenRef.current = lightboxIndex !== null;
+  }, [lightboxIndex]);
 
   useEffect(() => {
     if (!project) return;
@@ -51,6 +71,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     }, 20);
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Let ScreenshotLightbox handle Escape and Tab while it is open
+      if (lightboxOpenRef.current) return;
+
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
@@ -234,6 +257,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   ))}
                 </div>
               </section>
+
+              {/* Taped polaroid screenshots gallery (auto-hidden when no files exist) */}
+              <ProjectScreenshotsGallery
+                projectId={project.id}
+                projectTitle={project.title}
+                screenshots={project.screenshots}
+                demo={project.demo}
+                availableMediaMap={availableMediaMap}
+                lightboxIndex={lightboxIndex}
+                onOpenLightbox={(index) =>
+                  setLightboxState({ projectId: project.id, index })
+                }
+                onCloseLightbox={() => setLightboxState(null)}
+                onChangeLightboxIndex={(index) =>
+                  setLightboxState({ projectId: project.id, index })
+                }
+              />
 
               {/* Live Demo & GitHub buttons (only rendered when link is present) */}
               {(liveHref || githubHref) && (

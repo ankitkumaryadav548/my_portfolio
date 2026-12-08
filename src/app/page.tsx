@@ -2,11 +2,15 @@ import { portfolioContent } from "@/data/content";
 import { NotebookShell } from "@/components/layout/NotebookShell";
 import {
   resolveProfileImage,
+  resolveProjectMediaMap,
   resolvePublicImageMap,
 } from "@/lib/publicAssets";
 
 export default function HomePage() {
   const { hasProfileImage, profileImageSrc } = resolveProfileImage();
+  const availableProjectMedia = resolveProjectMediaMap(
+    portfolioContent.projects.items
+  );
   const availableTrainingImages = resolvePublicImageMap(
     portfolioContent.training.items.map((item) => ({
       id: item.id,
@@ -30,6 +34,7 @@ export default function HomePage() {
     <NotebookShell
       hasProfileImage={hasProfileImage}
       profileImageSrc={profileImageSrc}
+      availableProjectMedia={availableProjectMedia}
       availableTrainingImages={availableTrainingImages}
       availableCertImages={availableCertImages}
       availableAchievementImages={availableAchievementImages}

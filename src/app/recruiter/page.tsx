@@ -4,10 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { portfolioContent } from "@/data/content";
 import type { SkillCategory, SkillItem } from "@/types/portfolio";
-import { resolveProfileImage } from "@/lib/publicAssets";
+import {
+  resolveProfileImage,
+  resolveProjectMediaMap,
+} from "@/lib/publicAssets";
+import { PAPER_BLUR_DATA_URL } from "@/lib/blurPlaceholder";
 import { getResumeDownloadUrl, hasValidUrl } from "@/lib/urls";
 import { SkillIcon } from "@/components/sketchbook/SkillIcon";
 import { CopyEmailButton } from "@/components/recruiter/CopyEmailButton";
+import { RecruiterBuildNoteTrigger } from "@/components/recruiter/RecruiterBuildNoteTrigger";
 
 export const metadata: Metadata = {
   title: `${portfolioContent.profile.name} – ${portfolioContent.profile.targetRole}`,
@@ -41,9 +46,18 @@ const SKILL_CATEGORY_ORDER: SkillCategory[] = [
  * so recruiters get fast load times, clear typography, and clean print-to-PDF output.
  */
 export default function RecruiterPage() {
-  const { profile, about, projects, training, skills, certifications, achievements } =
-    portfolioContent;
+  const {
+    profile,
+    about,
+    projects,
+    training,
+    skills,
+    certifications,
+    achievements,
+    buildNote,
+  } = portfolioContent;
   const { hasProfileImage, profileImageSrc } = resolveProfileImage();
+  const availableProjectMedia = resolveProjectMediaMap(projects.items);
 
   // Group skills by category and drop empty categories automatically
   const skillGroups = SKILL_CATEGORY_ORDER.map((category) => ({
@@ -277,6 +291,11 @@ export default function RecruiterPage() {
                   {projects.items.map((project) => {
                     const hasLive = hasValidUrl(project.liveUrl);
                     const hasGithub = hasValidUrl(project.githubUrl);
+                    const validScreenshots = (project.screenshots ?? []).filter(
+                      (shot) => Boolean(availableProjectMedia[shot.src])
+                    );
+                    const firstScreenshot = validScreenshots[0] ?? null;
+                    const extraScreenshots = validScreenshots.slice(1);
 
                     return (
                       <article
@@ -284,16 +303,34 @@ export default function RecruiterPage() {
                         className="recruiter-card rounded-xl border border-[#24211d]/20 bg-white/85 p-4 sm:p-5 print:border-black/25 print:bg-white print:p-3"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                          <div className="space-y-1">
-                            <h3 className="text-lg font-bold text-[#24211d] print:text-base print:text-black">
-                              <span className="mr-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#564f46] print:text-black">
-                                {project.number}
-                              </span>
-                              {project.title}
-                            </h3>
-                            <p className="text-sm leading-relaxed text-[#564f46] sm:text-base print:text-xs print:text-black">
-                              {project.summary}
-                            </p>
+                          <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                            {/* Small thumbnail of first screenshot only (skipped if missing) */}
+                            {firstScreenshot && (
+                              <div className="shrink-0 overflow-hidden rounded-lg border border-[#24211d]/20 bg-[#f6ecd7] print:hidden">
+                                <Image
+                                  src={firstScreenshot.src}
+                                  alt={firstScreenshot.alt}
+                                  width={160}
+                                  height={100}
+                                  loading="lazy"
+                                  placeholder="blur"
+                                  blurDataURL={PAPER_BLUR_DATA_URL}
+                                  className="h-16 w-24 object-cover sm:h-20 sm:w-32"
+                                />
+                              </div>
+                            )}
+
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <h3 className="text-lg font-bold text-[#24211d] print:text-base print:text-black">
+                                <span className="mr-2 font-[family-name:var(--font-mono)] text-xs font-semibold text-[#564f46] print:text-black">
+                                  {project.number}
+                                </span>
+                                {project.title}
+                              </h3>
+                              <p className="text-sm leading-relaxed text-[#564f46] sm:text-base print:text-xs print:text-black">
+                                {project.summary}
+                              </p>
+                            </div>
                           </div>
 
                           {(hasLive || hasGithub) && (
@@ -339,17 +376,45 @@ export default function RecruiterPage() {
                           </ul>
                         )}
 
-                        {/* Native HTML <details> expander for "what I built" bullets (0kb JS) */}
-                        {project.built.length > 0 && (
+                        {/* Native HTML <details> expander for "what I built" bullets + extra screenshots */}
+                        {(project.built.length > 0 || extraScreenshots.length > 0) && (
                           <details className="mt-3 border-t border-dashed border-[#24211d]/15 pt-2.5 print:mt-2 print:border-black/20">
                             <summary className="cursor-pointer select-none text-sm font-semibold text-[#2d5a88] hover:text-[#c84b31] print:hidden">
                               details
                             </summary>
-                            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#24211d]/90 print:mt-1 print:text-xs print:text-black">
-                              {project.built.map((point) => (
-                                <li key={point}>{point}</li>
-                              ))}
-                            </ul>
+                            {project.built.length > 0 && (
+                              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#24211d]/90 print:mt-1 print:text-xs print:text-black">
+                                {project.built.map((point) => (
+                                  <li key={point}>{point}</li>
+                                ))}
+                              </ul>
+                            )}
+                            {extraScreenshots.length > 0 && (
+                              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 print:hidden">
+                                {extraScreenshots.map((shot) => (
+                                  <figure
+                                    key={shot.src}
+                                    className="overflow-hidden rounded-lg border border-[#24211d]/20 bg-[#fdf8ee] p-1.5"
+                                  >
+                                    <Image
+                                      src={shot.src}
+                                      alt={shot.alt}
+                                      width={320}
+                                      height={200}
+                                      loading="lazy"
+                                      placeholder="blur"
+                                      blurDataURL={PAPER_BLUR_DATA_URL}
+                                      className="aspect-[16/10] w-full rounded object-cover"
+                                    />
+                                    {shot.caption && (
+                                      <figcaption className="mt-1 text-center text-xs text-[#564f46]">
+                                        {shot.caption}
+                                      </figcaption>
+                                    )}
+                                  </figure>
+                                ))}
+                              </div>
+                            )}
                           </details>
                         )}
                       </article>
@@ -563,9 +628,13 @@ export default function RecruiterPage() {
 
         {/* Footer with link back to sketchbook */}
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-[#564f46] print:hidden">
-          <span>
-            {profile.name} · {profile.targetRole}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              {profile.name} · {profile.targetRole}
+            </span>
+            <span aria-hidden="true">·</span>
+            <RecruiterBuildNoteTrigger label={buildNote.triggerLabel} />
+          </div>
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 rounded-md border border-[#24211d]/30 bg-[#fdf8ee] px-3 py-1 font-semibold text-[#24211d] transition-colors hover:bg-[#f4d35e]/70"

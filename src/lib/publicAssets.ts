@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { portfolioContent } from "@/data/content";
+import type { ProjectItem } from "@/types/portfolio";
 
 const PROFILE_CANDIDATES = [
   "profile.jpg",
@@ -59,6 +60,38 @@ export function resolvePublicImageMap(
     }
     const rel = entry.imagePath.replace(/^\/+/, "");
     result[entry.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
+  }
+
+  return result;
+}
+
+/**
+ * Checks every configured project screenshot and optional demo (.gif / .mp4)
+ * against /public on disk so missing files are skipped cleanly with zero 404s.
+ */
+export function resolveProjectMediaMap(
+  projects: ProjectItem[]
+): Record<string, boolean> {
+  const publicDir = path.join(process.cwd(), "public");
+  const result: Record<string, boolean> = {};
+
+  const checkPath = (assetPath?: string) => {
+    if (!assetPath) return;
+    const trimmed = assetPath.trim();
+    if (!trimmed) return;
+    if (/^https?:\/\//i.test(trimmed)) {
+      result[trimmed] = true;
+      return;
+    }
+    const rel = trimmed.replace(/^\/+/, "");
+    result[trimmed] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
+  };
+
+  for (const project of projects) {
+    for (const shot of project.screenshots ?? []) {
+      checkPath(shot.src);
+    }
+    checkPath(project.demo);
   }
 
   return result;

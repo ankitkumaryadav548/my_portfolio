@@ -26,6 +26,7 @@ import {
   SpiralCoil,
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
+import { StickyNote } from "@/components/sketchbook/StickyNote";
 import { HomeSection } from "@/components/sections/HomeSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 
@@ -62,6 +63,13 @@ const RobotMascot = dynamic(
   () => import("@/components/mascot/RobotMascot").then((m) => m.RobotMascot),
   { ssr: false }
 );
+const BuildNoteModal = dynamic(
+  () =>
+    import("@/components/sketchbook/BuildNoteModal").then(
+      (m) => m.BuildNoteModal
+    ),
+  { ssr: false }
+);
 
 const SPIRAL_RINGS = Array.from({ length: 10 }, (_, i) => i);
 
@@ -73,6 +81,7 @@ const PAGE_FACE_RESTING_CLASS =
 interface NotebookShellProps {
   hasProfileImage?: boolean;
   profileImageSrc?: string;
+  availableProjectMedia?: Record<string, boolean>;
   availableTrainingImages?: Record<string, boolean>;
   availableCertImages?: Record<string, boolean>;
   availableAchievementImages?: Record<string, boolean>;
@@ -96,6 +105,7 @@ export function NotebookShell(props: NotebookShellProps) {
 function NotebookShellInner({
   hasProfileImage = false,
   profileImageSrc,
+  availableProjectMedia = {},
   availableTrainingImages = {},
   availableCertImages = {},
   availableAchievementImages = {},
@@ -113,12 +123,15 @@ function NotebookShellInner({
   const [loaderDone, setLoaderDone] = useState(false);
   const [pendingProjectId, setPendingProjectId] = useState<string | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
+  const [isBuildNoteOpen, setIsBuildNoteOpen] = useState(false);
+  const [hasOpenedBuildNote, setHasOpenedBuildNote] = useState(false);
 
   // Synchronous guards prevent rapid double-clicks from queuing overlapping turns
   const isTurningRef = useRef(false);
   const turnIdRef = useRef(0);
   const shouldFocusHeadingRef = useRef(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const buildNoteTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const useSimpleFade = prefersReducedMotion || calmMode;
   const speed = pageTurnConfig.speed > 0 ? pageTurnConfig.speed : 1;
@@ -290,6 +303,7 @@ function NotebookShellInner({
           <ProjectsSection
             initialProjectId={pendingProjectId}
             onClearInitialProject={clearPendingProject}
+            availableMediaMap={availableProjectMedia}
           />
         );
       }
@@ -320,6 +334,7 @@ function NotebookShellInner({
       handleSelectSection,
       hasProfileImage,
       profileImageSrc,
+      availableProjectMedia,
       pendingProjectId,
       clearPendingProject,
       availableTrainingImages,
@@ -661,19 +676,49 @@ function NotebookShellInner({
             </main>
           </div>
 
-          <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 px-2 text-sm text-[#564f46] md:pl-40">
+          <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 px-2 text-sm text-[#564f46] md:pl-40">
             <span>
               handcrafted notebook by{" "}
               <strong className="text-[#24211d]">
                 {portfolioContent.profile.name}
               </strong>
             </span>
+
+            {/* Small tilted sticky note opening "how this portfolio was built" */}
+            <StickyNote
+              color="yellow"
+              rotate={-1.5}
+              float={false}
+              className="!p-0 transition-transform hover:-translate-y-0.5"
+            >
+              <button
+                ref={buildNoteTriggerRef}
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setHasOpenedBuildNote(true);
+                  setIsBuildNoteOpen(true);
+                }}
+                className="block cursor-pointer px-3.5 pb-1.5 pt-3.5 font-[family-name:var(--font-heading)] text-lg font-bold leading-none text-[#24211d]"
+              >
+                {portfolioContent.buildNote.triggerLabel}
+              </button>
+            </StickyNote>
+
             <span className="rounded-md border border-dashed border-[#7b7267] bg-[#fdf8ee]/80 px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-xs font-medium text-[#24211d]">
               pg. {pageNumber} of {totalPages} · {activeTabMeta?.label ?? activeSection}
             </span>
           </footer>
         </div>
       </div>
+
+      {hasOpenedBuildNote && (
+        <BuildNoteModal
+          isOpen={isBuildNoteOpen}
+          onClose={() => setIsBuildNoteOpen(false)}
+          returnFocusRef={buildNoteTriggerRef}
+        />
+      )}
 
       {loaderDone && <RobotMascot />}
     </>

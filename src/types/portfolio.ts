@@ -28,6 +28,12 @@ export interface NavTab {
   tabColor: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -40,6 +46,8 @@ export interface ProjectItem {
   featured?: boolean;
   liveUrl?: string;
   githubUrl?: string;
+  screenshots?: ProjectScreenshot[];
+  demo?: string;
 }
 
 export interface TrainingBullet {
@@ -186,5 +194,15 @@ export interface PortfolioContent {
     heading: string;
     subheading: string;
     emailProvider: "resend" | "emailjs";
+  };
+  buildNote: {
+    triggerLabel: string;
+    title: string;
+    stackTags: string[];
+    stackNotes: string[];
+    keyDecisions: string[];
+    accessibilityAndPerformance: string[];
+    challengeSolved: string[];
+    links: { label: string; url: string }[];
   };
 }

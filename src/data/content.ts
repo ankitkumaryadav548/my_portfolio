@@ -133,6 +133,23 @@ export const portfolioContent: PortfolioContent = {
           "privacy by design, so the AI never sees names, emails or private messages.",
         liveUrl: "https://campus-compass-pi-seven.vercel.app/",
         githubUrl: "https://github.com/ankitkumaryadav548/campus-compass",
+        screenshots: [
+          {
+            src: "/projects/campus-compass/1.png",
+            alt: "Campus Compass landing page with country-specific arrival overview",
+            caption: "Landing & country overview",
+          },
+          {
+            src: "/projects/campus-compass/2.png",
+            alt: "Campus Compass student and admin login portal",
+            caption: "Student & admin login",
+          },
+          {
+            src: "/projects/campus-compass/3.png",
+            alt: "Campus Compass student dashboard with arrival checklist and senior buddies",
+            caption: "Student dashboard & buddies",
+          },
+        ],
       },
       {
         id: "nestmate",
@@ -162,6 +179,23 @@ export const portfolioContent: PortfolioContent = {
         coolDetail: "the matching weights are configurable by admins.",
         liveUrl: "https://nestmate-xi.vercel.app/", // Paste deployed link here when ready
         githubUrl: "https://github.com/ankitkumaryadav548/nestmate",
+        screenshots: [
+          {
+            src: "/projects/nestmate/4.png",
+            alt: "NestMate HostelMatch student and administrator sign-in page",
+            caption: "Student & admin login",
+          },
+          {
+            src: "/projects/nestmate/5.png",
+            alt: "NestMate student portal overview showing housing journey and readiness",
+            caption: "Student overview portal",
+          },
+          {
+            src: "/projects/nestmate/6.png",
+            alt: "NestMate roommate matching screen with compatibility percentage scores",
+            caption: "Roommate match scores",
+          },
+        ],
       },
       {
         id: "blood-donation-portal",
@@ -190,6 +224,23 @@ export const portfolioContent: PortfolioContent = {
         coolDetail: "uses a blood-group compatibility chart to find valid donors.",
         liveUrl: "https://bdpx.vercel.app/", // Paste deployed link here when ready
         githubUrl: "https://github.com/ankitkumaryadav548/Blood-Donation-Portal", // Paste GitHub repo link here (e.g. "https://github.com/ankitkumaryadav548/blood-donation-portal")
+        screenshots: [
+          {
+            src: "/projects/blood-donation/10.png",
+            alt: "Blood Donation Portal home page with quick donor search and login",
+            caption: "Home & donor search",
+          },
+          {
+            src: "/projects/blood-donation/11.png",
+            alt: "Blood Donation Portal Top Life Savers donor leaderboard",
+            caption: "Donor leaderboard",
+          },
+          {
+            src: "/projects/blood-donation/12.png",
+            alt: "Blood Donation Portal admin dashboard user management table",
+            caption: "Admin user management",
+          },
+        ],
       },
       {
         id: "scms",
@@ -222,6 +273,23 @@ export const portfolioContent: PortfolioContent = {
         featured: true,
         liveUrl: "https://scms-lac.vercel.app/",
         githubUrl: "https://github.com/ankitkumaryadav548/SCMS",
+        screenshots: [
+          {
+            src: "/projects/scms/7.png",
+            alt: "SCMS Smart Transit Navigator route planning and shortest-path comparison",
+            caption: "Smart Transit Navigator",
+          },
+          {
+            src: "/projects/scms/8.png",
+            alt: "SCMS real-time traffic simulation and live city congestion heatmap",
+            caption: "Live traffic simulation",
+          },
+          {
+            src: "/projects/scms/9.png",
+            alt: "SCMS Citizen Records admin control panel with search and filters",
+            caption: "Citizen records admin",
+          },
+        ],
       },
       {
         id: "civic-connect",
@@ -252,6 +320,23 @@ export const portfolioContent: PortfolioContent = {
         coolDetail: "gamified badges encourage people to keep contributing.",
         liveUrl: "", // Paste deployed link here when ready
         githubUrl: "https://github.com/ankitkumaryadav548/CivicConnect-Project",
+        screenshots: [
+          {
+            src: "/projects/civicconnect/13.png",
+            alt: "CivicConnect municipal collaboration portal landing and complaint search",
+            caption: "Portal home & search",
+          },
+          {
+            src: "/projects/civicconnect/14.png",
+            alt: "CivicConnect civic community leaderboard and top champions",
+            caption: "Community leaderboard",
+          },
+          {
+            src: "/projects/civicconnect/15.png",
+            alt: "CivicConnect citizen rankings table with achievement badges and impact scores",
+            caption: "Citizen badges & scores",
+          },
+        ],
       },
     ],
   },
@@ -687,5 +772,36 @@ export const portfolioContent: PortfolioContent = {
     heading: "write me a letter",
     subheading: "drop a note in the envelope — I actually reply!",
     emailProvider: "emailjs",
+  },
+
+  buildNote: {
+    triggerLabel: "psst, how was this built?",
+    title: "how this portfolio was built",
+    stackTags: [
+      "Next.js (App Router)",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    stackNotes: [
+      "All doodles, the robot mascot and the aquarium are hand-written inline SVG",
+      "Sounds are generated with the Web Audio API (no audio files)",
+    ],
+    keyDecisions: [
+      "All content lives in one content.ts file, so the notebook view and the recruiter view always stay in sync.",
+      "The page turn is a 3D transform (rotateY around the left spine) with perspective and a moving shadow, using only transform and opacity for smooth performance.",
+      "The robot mascot is lazy-loaded so it does not slow the first load.",
+    ],
+    accessibilityAndPerformance: [
+      "Keyboard navigation for the tabs, reduced-motion support, and a calm mode that turns off floating and page-turn effects.",
+      "Lighthouse scores: [add my real numbers after I run the audit, or leave this line out]",
+    ],
+    challengeSolved: ["[I will write this myself]"],
+    links: [
+      {
+        label: "Source code",
+        url: "[add my portfolio GitHub repo URL later]",
+      },
+    ],
   },
 };

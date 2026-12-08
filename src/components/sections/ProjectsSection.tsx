@@ -23,6 +23,7 @@ interface ProjectsSectionProps {
   /** Optional project id to auto-open on mount (e.g. linked from Training) */
   initialProjectId?: string | null;
   onClearInitialProject?: () => void;
+  availableMediaMap?: Record<string, boolean>;
 }
 
 /**
@@ -34,6 +35,7 @@ interface ProjectsSectionProps {
 export function ProjectsSection({
   initialProjectId = null,
   onClearInitialProject,
+  availableMediaMap = {},
 }: ProjectsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
   const { heading, subheading, items } = portfolioContent.projects;
@@ -184,6 +186,7 @@ export function ProjectsSection({
       {/* Notebook page modal */}
       <ProjectModal
         project={selectedProject}
+        availableMediaMap={availableMediaMap}
         onClose={handleCloseModal}
       />
     </SectionWrapper>
