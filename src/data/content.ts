@@ -11,7 +11,7 @@ export const portfolioContent: PortfolioContent = {
     title: "Ankit Kumar Yadav — CSE Student at LPU | Full-Stack / Frontend Engineer",
     description:
       "Hand-drawn sketchbook portfolio of Ankit Kumar Yadav, a CSE student at LPU (Lovely Professional University, 2024–2028) and aspiring Full-Stack / Frontend Engineer. Explore projects, DSA training, skills, certifications, and resume.",
-    siteUrl: "https://your-portfolio.vercel.app",
+    siteUrl: "https://ankit-portfolio-dev90.vercel.app/",
   },
 
   profile: {
