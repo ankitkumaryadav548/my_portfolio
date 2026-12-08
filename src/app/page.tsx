@@ -1,69 +1,72 @@
-import Image from "next/image";
+import fs from "node:fs";
+import path from "node:path";
+import { portfolioContent } from "@/data/content";
+import { NotebookShell } from "@/components/layout/NotebookShell";
 
-export default function Home() {
+const PROFILE_CANDIDATES = [
+  "profile.jpg",
+  "profile.jpeg",
+  "profile.png",
+  "profile.webp",
+  "Profile.jpg.png",
+];
+
+function resolveProfileImage(): {
+  hasProfileImage: boolean;
+  profileImageSrc: string;
+} {
+  const publicDir = path.join(process.cwd(), "public");
+  const configured = portfolioContent.profile.image.replace(/^\/+/, "");
+
+  // 1. Check the exact configured path in content.ts first
+  if (configured && fs.existsSync(path.join(publicDir, configured))) {
+    return { hasProfileImage: true, profileImageSrc: `/${configured}` };
+  }
+
+  // 2. Fallback: look for common profile.* filenames in public/ (case-insensitive)
+  if (fs.existsSync(publicDir)) {
+    const files = fs.readdirSync(publicDir);
+    const match = files.find((file) =>
+      PROFILE_CANDIDATES.some(
+        (candidate) => candidate.toLowerCase() === file.toLowerCase()
+      )
+    );
+    if (match) {
+      return { hasProfileImage: true, profileImageSrc: `/${match}` };
+    }
+  }
+
+  return {
+    hasProfileImage: false,
+    profileImageSrc: portfolioContent.profile.image,
+  };
+}
+
+function resolveTrainingImages(): Record<string, boolean> {
+  const publicDir = path.join(process.cwd(), "public");
+  const result: Record<string, boolean> = {};
+
+  for (const item of portfolioContent.training.items) {
+    if (!item.certificateImage) {
+      result[item.id] = false;
+      continue;
+    }
+    const rel = item.certificateImage.replace(/^\/+/, "");
+    result[item.id] = rel.length > 0 && fs.existsSync(path.join(publicDir, rel));
+  }
+
+  return result;
+}
+
+export default function HomePage() {
+  const { hasProfileImage, profileImageSrc } = resolveProfileImage();
+  const availableTrainingImages = resolveTrainingImages();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <NotebookShell
+      hasProfileImage={hasProfileImage}
+      profileImageSrc={profileImageSrc}
+      availableTrainingImages={availableTrainingImages}
+    />
   );
 }

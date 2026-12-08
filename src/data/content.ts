@@ -1,0 +1,519 @@
+import type { PortfolioContent } from "@/types/portfolio";
+
+/**
+ * CENTRALIZED PORTFOLIO CONTENT
+ * ---------------------------------------------------------------------------
+ * Edit this single file to update all copy, links, projects, training,
+ * skills, certifications, and mascot lines across the entire website.
+ */
+export const portfolioContent: PortfolioContent = {
+  seo: {
+    title: "Ankit Kumar Yadav — Sketchbook Portfolio",
+    description:
+      "Hand-drawn sketchbook portfolio of Ankit Kumar Yadav (CSE @ Lovely Professional University, 2024–2028) — projects, DSA Placement Bootcamp training at Lovely Professional University (LPU), skills, and interactive doodles.",
+    siteUrl: "https://your-portfolio.vercel.app",
+  },
+
+  profile: {
+    name: "Ankit Kumar Yadav",
+    tagline: "sketching ideas into fast, cozy web apps.",
+    college: "Lovely Professional University · CSE · 2024–2028",
+    targetRole: "Full-Stack / Frontend Engineer",
+    homeHint: "flip a tab above (or tap around) to start exploring",
+    image: "/Profile.jpg.png",
+    alt: "Ankit Kumar Yadav",
+    caption: "fueled by chai, sketches & late-night builds",
+    sketchEffect: true, // Set to false to always show normal color photo
+    email: "you@example.com",
+    githubUrl: "https://github.com/ankitkumaryadav548",
+    linkedinUrl: "https://linkedin.com/in/yourusername",
+    resumePath: "/resume.pdf",
+  },
+
+  mascot: {
+    variant: "robot", // Options: "panda" | "robot" | "dog"
+    name: "Bolty",
+    phrases: [
+      "hi! welcome to the sketchbook!",
+      "back to work... or more coffee?",
+      "beep boop! check out the projects tab!",
+      "every bug is just a spicy feature.",
+    ],
+    pokePhrases: [
+      "hey! that tickles my circuits!",
+      "boop! +1 morale!",
+      "*happy servo purr*",
+      "careful, my ink is still wet!",
+    ],
+  },
+
+  loader: {
+    subtitle: "sharpening pencils & opening the sketchbook...",
+    counters: [
+      { label: "bugs squashed", target: 42, color: "#c84b31" },
+      { label: "features doodled", target: 19, color: "#2d5a88" },
+      { label: "coffees brewed", target: 108, unit: "cups", color: "#3c6e47" },
+    ],
+  },
+
+  navigation: [
+    { id: "home", label: "home", tabColor: "#f4d35e" },
+    { id: "about", label: "about", tabColor: "#f5b995" },
+    { id: "projects", label: "projects", tabColor: "#b8e0d2" },
+    { id: "training", label: "training", tabColor: "#d6cdea" },
+    { id: "skills", label: "skills", tabColor: "#a8dadc" },
+    { id: "certifications", label: "trophies", tabColor: "#fce181" },
+    { id: "resume", label: "resume", tabColor: "#f7cad0" },
+    { id: "contact", label: "contact", tabColor: "#cdeac0" },
+  ],
+
+  // Different drifting background doodle sets per section
+  sectionDoodles: {
+    home: ["star", "heart", "squiggle", "arrow", "paperclip"],
+    about: ["heart", "star", "squiggle", "paperclip"],
+    projects: ["codeBracket", "star", "arrow", "squiggle"],
+    training: ["compass", "star", "paperclip", "arrow"],
+    skills: ["bubble", "star", "squiggle", "heart"],
+    certifications: ["trophyStar", "star", "paperclip", "squiggle"],
+    resume: ["paperclip", "arrow", "squiggle", "star"],
+    contact: ["paperPlane", "heart", "squiggle", "star"],
+  },
+
+  about: {
+    heading: "a brain dump",
+    story:
+      "I'm Ankit, a Computer Science & Engineering student at Lovely Professional University (2024–2028) who loves turning rough notebook sketches into real, snappy web apps. I enjoy experimenting with interactive UIs, TypeScript, and full-stack tools that feel thoughtful and fun to use.",
+    likesTitle: "things I like",
+    likes: [
+      "late-night chai & lo-fi study playlists",
+      "clean TypeScript & playful micro-interactions",
+      "doodling UI layouts before writing a single line of code",
+      "shipping side projects & learning how systems tick under the hood",
+    ],
+    stackSummary:
+      "TypeScript · React · Next.js · Tailwind CSS · Node.js · PostgreSQL · Framer Motion",
+    nowTitle: "what I'm doing now",
+    nowNote:
+      "Deepening my DSA & full-stack skills at LPU, building original portfolio projects, and exploring internships where I can ship real products!",
+  },
+
+  projects: {
+    heading: "things I've built",
+    subheading: "click any notebook card to flip open the full notes",
+    items: [
+      {
+        id: "campus-compass",
+        number: "01",
+        title: "Campus Compass",
+        summary:
+          "A country-aware support platform that helps international students settle in.",
+        stack: [
+          "Next.js 15",
+          "React 19",
+          "MongoDB",
+          "Mongoose",
+          "NextAuth",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Leaflet",
+          "Google Gemini API",
+        ],
+        problem:
+          "International students face different documents, banking/SIM rules, food needs and culture shocks depending on their home country.",
+        built: [
+          "Country-aware personalization using data-driven region tags with a 3-level fallback (country, then region group, then general content)",
+          "Multi-step onboarding, role-based accounts (student, buddy, admin), arrival checklist with progress tracking, and step-by-step guides",
+          "Live food finder using OpenStreetMap (Overpass, Nominatim, Leaflet) with diet classification and walking distances",
+          "Peer matching with 1-to-1 chat, notifications, and block/report safety tools",
+          "Gemini-powered AI assistant that only receives non-identifying context",
+          "Admin console with 8 sections, including immutable activity logs; admins cannot read private chats",
+        ],
+        coolDetail:
+          "privacy by design, so the AI never sees names, emails or private messages.",
+        liveUrl: "https://campus-compass-pi-seven.vercel.app/",
+        githubUrl: "https://github.com/ankitkumaryadav548/campus-compass",
+      },
+      {
+        id: "nestmate",
+        number: "02",
+        title: "NestMate (HostelMatch)",
+        summary:
+          "Hostel allocation and roommate matching based on lifestyle, not background.",
+        stack: [
+          "Next.js (App Router)",
+          "Tailwind CSS v4",
+          "MongoDB",
+          "Mongoose",
+          "Jose",
+          "Zod",
+          "Axios",
+        ],
+        problem:
+          "Colleges allocate hostel rooms and roommates manually, which causes conflicts over sleep, study and cleanliness habits.",
+        built: [
+          "A configurable system for hostels and rooms with bulk room creation, occupancy rules, and gender and year eligibility",
+          "Secure auth with Jose JWT in httpOnly cookies, role guards and route protection",
+          "A 4-step lifestyle questionnaire and student profiles",
+          "A weighted matching engine over 7 lifestyle factors with deal-breaker exclusions and strict gender pools",
+          "Privacy and fairness rules: students see only match percentages, and nationality or region is never used in scoring",
+          "Admin directory with search, filters, pagination and student detail view",
+        ],
+        coolDetail: "the matching weights are configurable by admins.",
+        liveUrl: "https://nestmate-xi.vercel.app/", // Paste deployed link here when ready
+        githubUrl: "https://github.com/ankitkumaryadav548/nestmate",
+      },
+      {
+        id: "blood-donation-portal",
+        number: "03",
+        title: "Blood Donation Portal",
+        summary:
+          "A MERN app that connects blood donors with people who need blood.",
+        stack: [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Mongoose",
+          "JWT",
+          "bcrypt",
+          "Axios",
+        ],
+        problem:
+          "Finding a matching donor quickly in an emergency is slow and unorganized.",
+        built: [
+          "JWT authentication with Donor, Recipient and Admin roles",
+          "Donor profiles with blood group, location and availability toggle",
+          "Blood requests with urgency levels and a matching search by blood group, availability and location",
+          "Admin dashboard to manage users and requests, with blood group analytics",
+        ],
+        coolDetail: "uses a blood-group compatibility chart to find valid donors.",
+        liveUrl: "https://bdpx.vercel.app/", // Paste deployed link here when ready
+        githubUrl: "https://github.com/ankitkumaryadav548/Blood-Donation-Portal", // Paste GitHub repo link here (e.g. "https://github.com/ankitkumaryadav548/blood-donation-portal")
+      },
+      {
+        id: "scms",
+        number: "04",
+        title: "SCMS (Smart City Management System)",
+        summary:
+          "A smart city platform that optimizes traffic, emergency dispatch and utility resources, with a Java algorithms engine behind it.",
+        stack: [
+          "React 18",
+          "Vite",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Socket.io",
+          "Java",
+          "Spring Boot",
+          "MongoDB",
+          "Leaflet",
+          "Chart.js",
+        ],
+        problem:
+          "Cities need one system to manage traffic flow, emergency response and public utility allocation instead of separate tools.",
+        built: [
+          "React + Vite frontend with 8 admin modules (Dashboard, Emergency, Citizens, Departments, Navigation, Booking, Traffic, Utility) and a separate citizen view",
+          "Node.js/Express API with JWT auth, role-based access and Socket.io real-time events",
+          "Java Spring Boot DSA engine implementing Dijkstra, A* pathfinding and Kruskal's MST, called by the API over REST",
+          "MongoDB database, deployed across Vercel (frontend), Render (API) and Railway (engine)",
+        ],
+        coolDetail: "three separate services (React, Node, Java) working together.",
+        featured: true,
+        liveUrl: "https://scms-lac.vercel.app/",
+        githubUrl: "https://github.com/ankitkumaryadav548/SCMS",
+      },
+      {
+        id: "civic-connect",
+        number: "05",
+        title: "CivicConnect",
+        summary:
+          "A community issue tracker where citizens report problems and admins resolve them.",
+        stack: [
+          "React 19",
+          "Vite",
+          "Tailwind CSS v4",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "JWT",
+          "Leaflet",
+          "Recharts",
+          "Cloudinary",
+        ],
+        problem:
+          "Citizens struggle to report potholes, water leaks and waste issues, and authorities lack a clear view of what's pending.",
+        built: [
+          "Issue reporting with map location, categories and image upload (Cloudinary)",
+          "Interactive Leaflet map showing issues with status markers",
+          "Upvoting, comments, a personal dashboard and achievement badges",
+          "Admin dashboard to update status (Open, In Progress, Resolved) and priority, with Recharts analytics for categories, monthly trends and resolution rate",
+        ],
+        coolDetail: "gamified badges encourage people to keep contributing.",
+        liveUrl: "", // Paste deployed link here when ready
+        githubUrl: "https://github.com/ankitkumaryadav548/CivicConnect-Project",
+      },
+    ],
+  },
+
+  training: {
+    heading: "training scrapbook",
+    subheading: "where I leveled up",
+    items: [
+      {
+        id: "dsa-placement-bootcamp",
+        title: "DSA Placement Bootcamp",
+        provider: "Lovely Professional University (LPU)",
+        mode: "On-campus training",
+        period: "Jun 2026 – Jul 2026",
+        certificateUrl:
+          "https://drive.google.com/file/d/1UEnY_E0zlc5yH1j9x3cEFhyy4eCM0Hpv/view?usp=sharing",
+        certificateImage: "/certificates/dsa-bootcamp.jpg",
+        bullets: [
+          {
+            text: "Learned core DSA: arrays, linked lists, stacks, queues, trees, graphs, sorting, searching, recursion and dynamic programming.",
+          },
+          {
+            text: "Used Dijkstra, A* and Kruskal's MST in my SCMS project for route optimization and resource allocation.",
+            projectId: "scms",
+          },
+          {
+            text: "Solved coding problems and analyzed time and space complexity to prepare for interviews and online tests.",
+          },
+        ],
+        tags: [
+          "DSA",
+          "Dijkstra",
+          "A*",
+          "Kruskal's MST",
+          "Dynamic Programming",
+          "Complexity Analysis",
+        ],
+      },
+    ],
+  },
+
+  skills: {
+    heading: "tiny superpowers",
+    subheading: "hover or tap any fish in the tank to see where I used it",
+    items: [
+      // Languages
+      {
+        name: "JavaScript",
+        category: "Languages",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      { name: "Java", category: "Languages", usedIn: ["SCMS"] },
+      {
+        name: "HTML/CSS",
+        category: "Languages",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      // Uncomment if you use Python:
+      // { name: "Python", category: "Languages", usedIn: [] },
+
+      // Frontend
+      {
+        name: "React",
+        category: "Frontend",
+        usedIn: ["CivicConnect", "Blood Donation Portal", "SCMS"],
+      },
+      {
+        name: "Next.js",
+        category: "Frontend",
+        usedIn: ["Campus Compass", "NestMate"],
+      },
+      {
+        name: "Tailwind CSS",
+        category: "Frontend",
+        usedIn: ["Campus Compass", "NestMate", "CivicConnect", "SCMS"],
+      },
+      {
+        name: "Framer Motion",
+        category: "Frontend",
+        usedIn: ["Campus Compass"],
+      },
+      {
+        name: "Vite",
+        category: "Frontend",
+        usedIn: ["SCMS", "CivicConnect"],
+      },
+
+      // Backend
+      {
+        name: "Node.js",
+        category: "Backend",
+        usedIn: ["SCMS", "CivicConnect", "Blood Donation Portal"],
+      },
+      {
+        name: "Express.js",
+        category: "Backend",
+        usedIn: ["SCMS", "CivicConnect", "Blood Donation Portal"],
+      },
+      { name: "Spring Boot", category: "Backend", usedIn: ["SCMS"] },
+      {
+        name: "REST APIs",
+        category: "Backend",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      { name: "Socket.io", category: "Backend", usedIn: ["SCMS"] },
+      {
+        name: "JWT Authentication",
+        category: "Backend",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      { name: "NextAuth", category: "Backend", usedIn: ["Campus Compass"] },
+
+      // Database
+      {
+        name: "MongoDB",
+        category: "Database",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      {
+        name: "Mongoose",
+        category: "Database",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+
+      // Tools & Libraries
+      {
+        name: "Leaflet",
+        category: "Tools",
+        usedIn: ["Campus Compass", "CivicConnect", "SCMS"],
+      },
+      { name: "Recharts", category: "Tools", usedIn: ["CivicConnect"] },
+      { name: "Chart.js", category: "Tools", usedIn: ["SCMS"] },
+      { name: "Cloudinary", category: "Tools", usedIn: ["CivicConnect"] },
+      {
+        name: "Axios",
+        category: "Tools",
+        usedIn: ["NestMate", "Blood Donation Portal"],
+      },
+      { name: "Zod", category: "Tools", usedIn: ["NestMate"] },
+      {
+        name: "Git and GitHub",
+        category: "Tools",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+          "CivicConnect",
+        ],
+      },
+      {
+        name: "Vercel",
+        category: "Tools",
+        usedIn: [
+          "Campus Compass",
+          "NestMate",
+          "Blood Donation Portal",
+          "SCMS",
+        ],
+      },
+      // Uncomment if you use Postman:
+      // { name: "Postman", category: "Tools", usedIn: [] },
+
+      // Core CS
+      {
+        name: "Data Structures and Algorithms",
+        category: "Core CS",
+        usedIn: ["SCMS"],
+      },
+      { name: "Dijkstra", category: "Core CS", usedIn: ["SCMS"] },
+      { name: "A* Search", category: "Core CS", usedIn: ["SCMS"] },
+      { name: "Kruskal's MST", category: "Core CS", usedIn: ["SCMS"] },
+      {
+        name: "Dynamic Programming",
+        category: "Core CS",
+        usedIn: [],
+      },
+      {
+        name: "Time/Space Complexity Analysis",
+        category: "Core CS",
+        usedIn: [],
+      },
+    ],
+  },
+
+  certifications: {
+    heading: "trophy shelf",
+    subheading: "stamped badges & pinned certificates from courses and hackathons",
+    items: [
+      {
+        name: "Full-Stack Web Development",
+        issuer: "Meta / Coursera",
+        year: "2025",
+        credentialUrl: "https://example.com/cert-1",
+        badgeColor: "#f4d35e",
+      },
+      {
+        name: "AWS Cloud Practitioner",
+        issuer: "Amazon Web Services",
+        year: "2025",
+        credentialUrl: "https://example.com/cert-2",
+        badgeColor: "#b8e0d2",
+      },
+      {
+        name: "Campus Hackathon Finalist",
+        issuer: "Annual DevFest",
+        year: "2024",
+        credentialUrl: "https://example.com/cert-3",
+        badgeColor: "#f5b995",
+      },
+    ],
+  },
+
+  resume: {
+    heading: "paper trail",
+    subheading: "pull the sheet out of the folder to inspect or download",
+    previewSummary: [
+      "Education: Lovely Professional University — B.Tech CSE (2024–2028)",
+      "Training: DSA Placement Bootcamp @ Lovely Professional University (LPU) (Jun 2026 – Jul 2026)",
+      "Core Stack: TypeScript, Next.js, React, Node.js, MongoDB",
+      "Highlights: 5 shipped projects including Campus Compass, NestMate & SCMS",
+    ],
+  },
+
+  contact: {
+    heading: "write me a letter",
+    subheading: "drop a note in the envelope — I actually reply!",
+    emailProvider: "resend",
+  },
+};
