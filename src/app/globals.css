@@ -123,6 +123,18 @@ body {
   outline-offset: 3px;
 }
 
+/* Skill logo: calm ink tone by default, brand color on hover/focus/tap */
+.skill-logo-color {
+  color: var(--ink-primary);
+  transition: color 180ms ease;
+}
+
+.group:hover .skill-logo-color,
+.group:focus-visible .skill-logo-color,
+.skill-logo-color[data-active="true"] {
+  color: var(--brand-color, var(--ink-primary));
+}
+
 /* Respect reduced motion globally for CSS transitions/animations */
 @media (prefers-reduced-motion: reduce) {
   html {

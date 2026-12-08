@@ -27,7 +27,8 @@ export const portfolioContent: PortfolioContent = {
     email: "you@example.com",
     githubUrl: "https://github.com/ankitkumaryadav548",
     linkedinUrl: "https://linkedin.com/in/yourusername",
-    resumePath: "/resume.pdf",
+    resumePath:
+      "https://drive.google.com/file/d/1BGk2FJjYTMh7tflkwVALxKihHv7-G-fa/view",
   },
 
   mascot: {
@@ -300,6 +301,7 @@ export const portfolioContent: PortfolioContent = {
       {
         name: "JavaScript",
         category: "Languages",
+        icon: "javascript",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -308,10 +310,13 @@ export const portfolioContent: PortfolioContent = {
           "CivicConnect",
         ],
       },
-      { name: "Java", category: "Languages", usedIn: ["SCMS"] },
+      { name: "Java", category: "Languages", icon: "java", usedIn: ["SCMS"] },
+      { name: "C++", category: "Languages", icon: "cplusplus", usedIn: [] },
+      { name: "Python", category: "Languages", icon: "python", usedIn: [] },
       {
         name: "HTML/CSS",
         category: "Languages",
+        icon: "htmlcss",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -320,33 +325,36 @@ export const portfolioContent: PortfolioContent = {
           "CivicConnect",
         ],
       },
-      // Uncomment if you use Python:
-      // { name: "Python", category: "Languages", usedIn: [] },
 
       // Frontend
       {
         name: "React",
         category: "Frontend",
+        icon: "react",
         usedIn: ["CivicConnect", "Blood Donation Portal", "SCMS"],
       },
       {
         name: "Next.js",
         category: "Frontend",
+        icon: "nextjs",
         usedIn: ["Campus Compass", "NestMate"],
       },
       {
         name: "Tailwind CSS",
         category: "Frontend",
+        icon: "tailwindcss",
         usedIn: ["Campus Compass", "NestMate", "CivicConnect", "SCMS"],
       },
       {
         name: "Framer Motion",
         category: "Frontend",
+        icon: "framermotion",
         usedIn: ["Campus Compass"],
       },
       {
         name: "Vite",
         category: "Frontend",
+        icon: "vite",
         usedIn: ["SCMS", "CivicConnect"],
       },
 
@@ -354,17 +362,25 @@ export const portfolioContent: PortfolioContent = {
       {
         name: "Node.js",
         category: "Backend",
+        icon: "nodejs",
         usedIn: ["SCMS", "CivicConnect", "Blood Donation Portal"],
       },
       {
         name: "Express.js",
         category: "Backend",
+        icon: "express",
         usedIn: ["SCMS", "CivicConnect", "Blood Donation Portal"],
       },
-      { name: "Spring Boot", category: "Backend", usedIn: ["SCMS"] },
+      {
+        name: "Spring Boot",
+        category: "Backend",
+        icon: "springboot",
+        usedIn: ["SCMS"],
+      },
       {
         name: "REST APIs",
         category: "Backend",
+        icon: "restapi",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -373,10 +389,16 @@ export const portfolioContent: PortfolioContent = {
           "CivicConnect",
         ],
       },
-      { name: "Socket.io", category: "Backend", usedIn: ["SCMS"] },
+      {
+        name: "Socket.io",
+        category: "Backend",
+        icon: "socketio",
+        usedIn: ["SCMS"],
+      },
       {
         name: "JWT Authentication",
         category: "Backend",
+        icon: "jwt",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -385,12 +407,18 @@ export const portfolioContent: PortfolioContent = {
           "CivicConnect",
         ],
       },
-      { name: "NextAuth", category: "Backend", usedIn: ["Campus Compass"] },
+      {
+        name: "NextAuth",
+        category: "Backend",
+        icon: "nextauth",
+        usedIn: ["Campus Compass"],
+      },
 
       // Database
       {
         name: "MongoDB",
         category: "Database",
+        icon: "mongodb",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -402,6 +430,7 @@ export const portfolioContent: PortfolioContent = {
       {
         name: "Mongoose",
         category: "Database",
+        icon: "mongoose",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -410,25 +439,49 @@ export const portfolioContent: PortfolioContent = {
           "CivicConnect",
         ],
       },
+      {
+        name: "PostgreSQL",
+        category: "Database",
+        icon: "postgresql",
+        usedIn: [],
+      },
 
       // Tools & Libraries
       {
         name: "Leaflet",
         category: "Tools",
+        icon: "leaflet",
         usedIn: ["Campus Compass", "CivicConnect", "SCMS"],
       },
-      { name: "Recharts", category: "Tools", usedIn: ["CivicConnect"] },
-      { name: "Chart.js", category: "Tools", usedIn: ["SCMS"] },
-      { name: "Cloudinary", category: "Tools", usedIn: ["CivicConnect"] },
+      {
+        name: "Recharts",
+        category: "Tools",
+        icon: "recharts",
+        usedIn: ["CivicConnect"],
+      },
+      {
+        name: "Chart.js",
+        category: "Tools",
+        icon: "chartjs",
+        usedIn: ["SCMS"],
+      },
+      {
+        name: "Cloudinary",
+        category: "Tools",
+        icon: "cloudinary",
+        usedIn: ["CivicConnect"],
+      },
       {
         name: "Axios",
         category: "Tools",
+        icon: "axios",
         usedIn: ["NestMate", "Blood Donation Portal"],
       },
-      { name: "Zod", category: "Tools", usedIn: ["NestMate"] },
+      { name: "Zod", category: "Tools", icon: "zod", usedIn: ["NestMate"] },
       {
         name: "Git and GitHub",
         category: "Tools",
+        icon: "github",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -440,6 +493,7 @@ export const portfolioContent: PortfolioContent = {
       {
         name: "Vercel",
         category: "Tools",
+        icon: "vercel",
         usedIn: [
           "Campus Compass",
           "NestMate",
@@ -448,25 +502,43 @@ export const portfolioContent: PortfolioContent = {
         ],
       },
       // Uncomment if you use Postman:
-      // { name: "Postman", category: "Tools", usedIn: [] },
+      // { name: "Postman", category: "Tools", icon: "postman", usedIn: [] },
 
       // Core CS
       {
         name: "Data Structures and Algorithms",
         category: "Core CS",
+        icon: "dsa",
         usedIn: ["SCMS"],
       },
-      { name: "Dijkstra", category: "Core CS", usedIn: ["SCMS"] },
-      { name: "A* Search", category: "Core CS", usedIn: ["SCMS"] },
-      { name: "Kruskal's MST", category: "Core CS", usedIn: ["SCMS"] },
+      {
+        name: "Dijkstra",
+        category: "Core CS",
+        icon: "dijkstra",
+        usedIn: ["SCMS"],
+      },
+      {
+        name: "A* Search",
+        category: "Core CS",
+        icon: "astar",
+        usedIn: ["SCMS"],
+      },
+      {
+        name: "Kruskal's MST",
+        category: "Core CS",
+        icon: "kruskal",
+        usedIn: ["SCMS"],
+      },
       {
         name: "Dynamic Programming",
         category: "Core CS",
+        icon: "dp",
         usedIn: [],
       },
       {
         name: "Time/Space Complexity Analysis",
         category: "Core CS",
+        icon: "complexity",
         usedIn: [],
       },
     ],

@@ -12,6 +12,7 @@ import {
   StarDoodle,
 } from "@/components/sketchbook/Doodles";
 import { PaperCard } from "@/components/sketchbook/PaperCard";
+import { SkillIcon } from "@/components/sketchbook/SkillIcon";
 
 interface SkillsSectionProps {
   /** Jumps to Projects tab and opens the matching project modal */
@@ -94,36 +95,25 @@ function pickTankSkills(
   return selected;
 }
 
-// 16 well-spaced swim slots inside the aquarium so fish spread nicely
-const FISH_SLOTS = [
-  { top: "17%", left: "6%", travel: 70, duration: 10 },
-  { top: "24%", left: "38%", travel: 75, duration: 11.5 },
-  { top: "19%", left: "66%", travel: -65, duration: 9.8 },
-  { top: "35%", left: "14%", travel: 80, duration: 12.2 },
-  { top: "39%", left: "50%", travel: -72, duration: 10.6 },
-  { top: "48%", left: "4%", travel: 76, duration: 11.1 },
-  { top: "52%", left: "34%", travel: 68, duration: 9.4 },
-  { top: "46%", left: "68%", travel: -70, duration: 12.6 },
-  { top: "63%", left: "16%", travel: 74, duration: 10.2 },
-  { top: "66%", left: "52%", travel: -66, duration: 11.8 },
-  { top: "75%", left: "6%", travel: 68, duration: 12.4 },
-  { top: "77%", left: "38%", travel: 64, duration: 10.8 },
-  { top: "74%", left: "66%", travel: -64, duration: 9.9 },
-  { top: "29%", left: "24%", travel: 62, duration: 11.4 },
-  { top: "58%", left: "26%", travel: -62, duration: 12.0 },
-  { top: "31%", left: "62%", travel: -60, duration: 10.5 },
+// Subtle vertical stagger offsets so the fish look organic inside the tank
+const STAGGER_OFFSETS = [
+  "translate-y-0",
+  "translate-y-1.5",
+  "-translate-y-1",
+  "translate-y-1",
+  "-translate-y-1.5",
 ];
 
 /**
  * Skills section ("tiny superpowers"):
- * - Interactive hand-drawn SVG aquarium where skill fish drift & bob.
+ * - Interactive hand-drawn SVG aquarium where skill fish float gently in place.
  * - Category filter chips above the tank.
  * - Hover/tap/Enter inspects a skill with "used in" project jump chips.
  * - Full accessible "skill shelf" below the tank listing all skills by category.
  */
 export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
   const prefersReducedMotion = useReducedMotion();
-  const { shouldFloat, isMobile, speedMultiplier } = useSketchMotion();
+  const { isMobile } = useSketchMotion();
   const { heading, subheading, items } = portfolioContent.skills;
 
   const [activeCategory, setActiveCategory] = useState<FilterOption>("All");
@@ -224,61 +214,41 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
           below.
         </p>
 
-        <div className="relative min-h-[430px] w-full overflow-hidden rounded-2xl border-2 border-[#24211d] bg-[#e5f4f6] shadow-[5px_6px_0px_#24211d] sm:min-h-[390px]">
+        <div className="relative flex min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#24211d] bg-[#e5f4f6] shadow-[5px_6px_0px_#24211d] sm:min-h-[360px]">
           {/* Original inline SVG aquarium scenery */}
           <AquariumBackdrop />
 
-          {/* Swimming doodle fish */}
-          <div className="relative z-10 h-[430px] w-full sm:h-[390px]">
-            <AnimatePresence>
+          {/* Doodle fish floating gently in place (no overlapping) */}
+          <div className="relative z-10 flex flex-1 flex-wrap items-center justify-center gap-3 px-4 pb-6 pt-12 sm:gap-4 sm:px-6 sm:pt-14">
+            <AnimatePresence mode="popLayout">
               {tankSkills.map((skill, idx) => {
-                const slot = FISH_SLOTS[idx % FISH_SLOTS.length];
                 const fishColor = CATEGORY_COLORS[skill.category];
                 const isInspected = inspectedSkill?.name === skill.name;
-                const swimActive = shouldFloat && !isInspected;
-                const travelPx = isMobile ? slot.travel * 0.42 : slot.travel;
-                const duration = slot.duration / Math.max(0.25, speedMultiplier);
+                const staggerClass =
+                  STAGGER_OFFSETS[idx % STAGGER_OFFSETS.length];
 
                 return (
                   <motion.div
                     key={skill.name}
+                    layout={!prefersReducedMotion}
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, x: -30, scale: 0.85 }
+                        : { opacity: 0, scale: 0.85 }
                     }
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      x: swimActive ? [0, travelPx, 0] : 0,
-                    }}
+                    animate={{ opacity: 1, scale: 1 }}
                     exit={
                       prefersReducedMotion
                         ? { opacity: 0 }
-                        : { opacity: 0, x: 55, scale: 0.82 }
+                        : { opacity: 0, x: 35, scale: 0.82 }
                     }
-                    transition={{
-                      opacity: { duration: 0.25 },
-                      scale: { duration: 0.25 },
-                      x: swimActive
-                        ? {
-                            duration,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                          }
-                        : { duration: 0.3 },
-                    }}
-                    style={{
-                      top: slot.top,
-                      left: slot.left,
-                      willChange: swimActive ? "transform" : undefined,
-                    }}
-                    className="absolute"
+                    transition={{ duration: 0.25 }}
+                    className={staggerClass}
                   >
                     <Float
-                      amplitude={isMobile ? 3 : 5}
-                      duration={3.8 + (idx % 3) * 0.6}
-                      rotate={1.8}
+                      amplitude={isMobile ? 3 : 6}
+                      duration={3.8 + (idx % 4) * 0.6}
+                      rotate={1.5}
                     >
                       <div className="relative">
                         {/* Pop-up bubbles when hovered or selected */}
@@ -314,45 +284,32 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
                               : ""
                           }. Press Enter to inspect.`}
                           whileHover={
-                            prefersReducedMotion ? undefined : { scale: 1.09 }
+                            prefersReducedMotion ? undefined : { scale: 1.07 }
                           }
                           whileTap={
                             prefersReducedMotion ? undefined : { scale: 0.96 }
                           }
-                          className={`group relative flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#24211d] px-2.5 py-1 text-xs font-semibold text-[#24211d] shadow-[2px_2px_0px_#24211d] transition-shadow sm:px-3 sm:py-1.5 sm:text-sm ${
+                          className={`group relative flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#24211d] py-1 pl-1.5 pr-3 text-[#24211d] shadow-[2px_2px_0px_#24211d] transition-shadow sm:py-1 sm:pl-1.5 sm:pr-3.5 ${
                             isInspected
                               ? "ring-2 ring-[#c84b31] ring-offset-1"
                               : ""
                           }`}
                           style={{ backgroundColor: fishColor }}
                         >
-                          {/* Flipping doodle fish tail/head indicator */}
-                          <motion.span
-                            aria-hidden="true"
-                            animate={
-                              swimActive
-                                ? {
-                                    scaleX:
-                                      travelPx >= 0
-                                        ? [1, 1, -1, -1, 1]
-                                        : [-1, -1, 1, 1, -1],
-                                  }
-                                : { scaleX: 1 }
-                            }
-                            transition={
-                              swimActive
-                                ? {
-                                    duration,
-                                    times: [0, 0.48, 0.5, 0.98, 1],
-                                    repeat: Infinity,
-                                  }
-                                : undefined
-                            }
-                            className="inline-flex shrink-0"
-                          >
+                          {/* Logo inside paper circle (28-32px) + skill name in handwriting */}
+                          <SkillIcon
+                            icon={skill.icon}
+                            name={skill.name}
+                            active={isInspected}
+                            className="h-7 w-7 sm:h-8 sm:w-8"
+                          />
+                          <span className="whitespace-nowrap font-[family-name:var(--font-heading)] text-lg font-bold leading-none sm:text-xl">
+                            {skill.name}
+                          </span>
+                          {/* Doodle fish tail fin */}
+                          <span aria-hidden="true" className="inline-flex shrink-0">
                             <FishIcon color={fishColor} />
-                          </motion.span>
-                          <span className="whitespace-nowrap">{skill.name}</span>
+                          </span>
                         </motion.button>
                       </div>
                     </Float>
@@ -378,6 +335,12 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
                   >
                     {inspectedSkill.category}
                   </span>
+                  <SkillIcon
+                    icon={inspectedSkill.icon}
+                    name={inspectedSkill.name}
+                    active
+                    className="h-7 w-7 sm:h-8 sm:w-8"
+                  />
                   <strong className="font-[family-name:var(--font-heading)] text-2xl text-[#24211d]">
                     {inspectedSkill.name}
                   </strong>
@@ -469,11 +432,18 @@ export function SkillsSection({ onOpenProject }: SkillsSectionProps) {
                   {list.map((skill) => (
                     <li
                       key={skill.name}
-                      className="flex flex-wrap items-baseline justify-between gap-2 text-base"
+                      className="group flex flex-wrap items-center justify-between gap-2 text-base"
                     >
-                      <span className="font-semibold text-[#24211d]">
-                        {skill.name}
-                      </span>
+                      <div className="flex items-center gap-2.5">
+                        <SkillIcon
+                          icon={skill.icon}
+                          name={skill.name}
+                          className="h-7 w-7"
+                        />
+                        <span className="font-semibold text-[#24211d]">
+                          {skill.name}
+                        </span>
+                      </div>
 
                       {skill.usedIn.length > 0 && (
                         <div className="flex flex-wrap gap-1">

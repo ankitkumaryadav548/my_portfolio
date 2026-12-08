@@ -70,6 +70,7 @@ export type SkillCategory =
 export interface SkillItem {
   name: string;
   category: SkillCategory;
+  icon?: string; // Icon key mapped in src/components/sketchbook/SkillIcon.tsx
   usedIn: string[]; // Project titles or IDs matching projects.items
 }
 
